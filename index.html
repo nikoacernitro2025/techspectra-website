@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechSpectra · Siti web su misura per attività locali</title>
+  <meta name="description" content="Nessuno te lo dice, ma il tuo sito può farti perdere clienti. TechSpectra progetta siti web su misura per attività locali. Fai il test in 30 secondi.">
+  <meta name="theme-color" content="#04080D">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/work/odm-desktop.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="home">
+  <script>if(!sessionStorage.getItem("ts-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro-lock","has-intro");</script>
+  <div class="intro" data-intro aria-hidden="true">
+    <div class="intro-inner">
+      <svg viewBox="16 10 68 84"><path class="i-body" d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z"/><path class="i-chev" d="M37 37L47 45L37 53"/><rect class="i-caret" x="52" y="49" width="15" height="7" rx="3.5"/></svg>
+      <p class="intro-type" data-intro-type></p>
+    </div>
+    <button class="intro-skip" type="button" data-intro-skip tabindex="-1">salta</button>
+  </div>
+  <canvas class="dots-bg" data-field aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">Vai al contenuto</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="TechSpectra, home">
+        <svg viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>
+        TechSpectra
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span class="sr-only">Apri il menu</span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigazione principale">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="servizi.html">Servizi</a>
+        <a href="metodo.html">Metodo</a>
+        <a href="#lavori">Lavori</a>
+        <a class="nav-cta" href="contatti.html">Parliamone</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: hook + prova reale in 3D, tutto nei primi secondi -->
+    <section class="h-hero">
+      <div class="wrap h-hero-grid">
+        <div class="h-hero-copy">
+          <h1 class="kinetic" data-kinetic>Nessuno te lo dice, ma il tuo sito ti fa perdere <mark>clienti.</mark></h1>
+          <p class="h-lead">Creo <strong>siti su misura</strong> per attività locali: <strong>veloci</strong>, belli sul telefono e fatti per <strong>farti contattare</strong>.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#test"><i class="ph ph-timer"></i> Fai il test, 30 secondi</a>
+            <a class="btn btn-ghost" href="#lavori">Guarda i lavori</a>
+          </div>
+          <div class="proof">
+            <span class="proof-label"><i class="ph ph-globe-simple"></i> I miei ultimi siti</span>
+            <a href="https://hairbarberrevolution.it" target="_blank" rel="noopener"><img src="assets/work/hbr-mobile.webp" alt="" width="28" height="28">Hair&amp;Barber Revolution <i class="ph ph-arrow-up-right"></i></a>
+            <a href="https://www.officinadelmakeupsnc.it" target="_blank" rel="noopener"><img src="assets/work/odm-photo.webp" alt="" width="28" height="28">Officina del Make-Up <i class="ph ph-arrow-up-right"></i></a>
+          </div>
+        </div>
+        <div class="stage3d" data-tilt>
+          <div class="stage3d-inner">
+            <div class="dev3d laptop3d" aria-hidden="true"><div class="dev3d-bar"><i></i><i></i><i></i><span>officinadelmakeupsnc.it</span></div><img src="assets/work/odm-desktop.webp" alt="" width="1440" height="900" fetchpriority="high"></div>
+            <div class="dev3d phone3d" aria-hidden="true"><img src="assets/work/hbr-mtall.webp" alt="" width="390" height="2400"></div>
+            <button class="ghost ghost3d" type="button" aria-label="Il fantasma di TechSpectra: toccalo per sentire cosa dice" data-ghost>
+              <svg viewBox="16 10 68 84" aria-hidden="true">
+                <path class="ghost-body" d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z"/>
+                <path class="ghost-chev" d="M37 37L47 45L37 53"/>
+                <rect class="ghost-caret" x="52" y="49" width="15" height="7" rx="3.5"/>
+              </svg>
+            </button>
+            <p class="bubble" role="status" aria-live="polite" data-bubble>Boo. Questi siti li ho fatti io.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1: errori -->
+    <section class="section errors" id="errori">
+      <div class="wrap errors-grid">
+        <div class="errors-copy">
+          <h2>5 errori che nessuno ti dice.</h2>
+          <p>Li vedo ogni settimana sui siti delle attività locali. Se ne riconosci <strong>anche solo uno</strong>, il tuo sito sta <strong>lavorando contro di te</strong>.</p>
+          <div class="stack-controls">
+            <button class="btn btn-primary" type="button" data-stack-next>Prossimo errore <i class="ph ph-arrow-right"></i></button>
+            <span class="hint"><i class="ph ph-hand-swipe-right"></i> oppure trascina la carta</span>
+          </div>
+        </div>
+        <div class="stack-wrap" data-scrub="enter" data-rise>
+          <div class="stack-progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="stack" data-stack tabindex="0" aria-roledescription="carte da scorrere" aria-label="Errori comuni, usa le frecce per scorrere">
+            <article class="s-card">
+              <span class="icon-badge err"><i class="ph ph-hourglass-medium"></i></span>
+              <h3>Ci mette più di 3 secondi ad aprirsi.</h3>
+              <p>Secondo Google, il 53% delle visite da telefono viene abbandonato se la pagina non si apre entro 3 secondi.</p>
+              <p class="s-fix"><b>La correzione</b>Immagini leggere e codice su misura, senza zavorra.</p>
+            </article>
+            <article class="s-card">
+              <span class="icon-badge err"><i class="ph ph-question"></i></span>
+              <h3>In 5 secondi non si capisce cosa fai.</h3>
+              <p>Frasi generiche, slider che girano, "Benvenuti nel nostro sito". Il cliente non capisce se sei quello giusto e torna indietro.</p>
+              <p class="s-fix"><b>La correzione</b>Una frase chiara, una foto vera, un pulsante.</p>
+            </article>
+            <article class="s-card">
+              <span class="icon-badge err"><i class="ph ph-clock-counter-clockwise"></i></span>
+              <h3>Sembra vecchio, quindi sembri chiuso.</h3>
+              <p>Grafica datata e ultime novità di tre anni fa: chi arriva pensa che l'attività sia ferma, anche se lavori ogni giorno.</p>
+              <p class="s-fix"><b>La correzione</b>Un design attuale e novità che aggiorni in un minuto.</p>
+            </article>
+            <article class="s-card">
+              <span class="icon-badge err"><i class="ph ph-magnifying-glass-minus"></i></span>
+              <h3>Su Google non esisti.</h3>
+              <p>Il sito c'è, ma chi cerca il tuo mestiere nella tua città trova solo i concorrenti.</p>
+              <p class="s-fix"><b>La correzione</b>SEO locale: testi, dati e struttura che Google capisce.</p>
+            </article>
+            <article class="s-card">
+              <span class="icon-badge err"><i class="ph ph-cursor-click"></i></span>
+              <h3>Non c'è un'azione chiara.</h3>
+              <p>Il cliente è convinto, ma non trova come prenotare, chiamare o scriverti. E rimanda. Per sempre.</p>
+              <p class="s-fix"><b>La correzione</b>Un pulsante evidente in ogni schermata.</p>
+            </article>
+          </div>
+          <a class="stack-src" href="https://blog.google/products/admanager/the-need-for-mobile-speed/" target="_blank" rel="noopener">Fonte del dato: Google, "The need for mobile speed" ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2: test del sito -->
+    <section class="section quiz-sec" id="test" data-nocta>
+      <div class="wrap">
+        <div class="quiz" data-quiz data-scrub="enter" data-rise>
+          <div class="quiz-top">
+            <h2>Il tuo sito supera il test dei 5 secondi?</h2>
+            <div class="quiz-bar" aria-hidden="true"><i data-quiz-bar></i></div>
+          </div>
+          <div class="quiz-body" data-quiz-body aria-live="polite"></div>
+          <noscript><p class="quiz-q">Per fare il test serve JavaScript. Puoi comunque <a class="link" href="contatti.html">scrivermi</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3: prima e dopo, poi la sfida in una finestra -->
+    <section class="section live" id="dal-vivo" data-nocta>
+      <div class="wrap ba-grid">
+        <div class="live-head">
+          <h2>Guarda come cambia un sito.</h2>
+          <p>Lo stesso panificio, <strong>prima</strong> e <strong>dopo</strong> aver sistemato i 4 errori più comuni. <strong>Trascina la maniglia</strong> per confrontarli.</p>
+          <ul class="ba-list">
+            <li><i class="ph ph-lightning"></i><div><b>Si apre subito</b><span>Da 6 secondi di attesa a un attimo.</span></div></li>
+            <li><i class="ph ph-text-aa"></i><div><b>Si capisce chi sei</b><span>Un titolo chiaro al posto del "Benvenuti".</span></div></li>
+            <li><i class="ph ph-phone-call"></i><div><b>Ti contattano con un tocco</b><span>Chiama e WhatsApp in vista.</span></div></li>
+            <li><i class="ph ph-clock"></i><div><b>Orari in cima</b><span>Aperto o chiuso, senza cercare.</span></div></li>
+          </ul>
+          <button class="btn btn-primary" type="button" data-open-game><i class="ph ph-game-controller"></i> Mettiti alla prova: trova gli errori</button>
+        </div>
+        <div class="ba-wrap" data-scrub="enter" data-rise>
+          <div class="ba" data-ba style="--cut:50%">
+            <div class="phone ba-phone"><div class="phone-screen">
+                <div class="p-loader" aria-hidden="true"><span></span><em>Caricamento… 6,2 s</em></div>
+                <div class="p-hours p-hours-top"><i></i> Aperto ora · chiude alle 19:30</div>
+                <div class="p-hero">
+                  <p class="p-title"><span class="bad">Benvenuti nel sito ufficiale del Panificio Corti</span><span class="good">Panificio Corti</span></p>
+                  <p class="p-text"><span class="bad">Dal 1987 la nostra famiglia porta avanti con passione e dedizione la tradizione del pane fatto a mano, con farine selezionate e lievito madre.</span><span class="good">Pane a lievito madre, sfornato ogni mattina dalle 7.</span></p>
+                </div>
+                <div class="p-call"><span class="p-call-btn">Chiama</span><span class="p-call-btn wa">WhatsApp</span></div>
+                <p class="p-text p-more">Scopri la nostra storia, i nostri prodotti, le nostre specialità e tutte le novità del forno.</p>
+                <p class="p-phone">tel. 0341 000000</p>
+                <div class="p-hours p-hours-bottom">Orari: lun-sab 7:00-19:30</div>
+            </div></div>
+            <div class="phone ba-phone ba-after fix-speed fix-hours fix-call fix-read" aria-hidden="true"><div class="phone-screen">
+                <div class="p-loader" aria-hidden="true"><span></span><em>Caricamento… 6,2 s</em></div>
+                <div class="p-hours p-hours-top"><i></i> Aperto ora · chiude alle 19:30</div>
+                <div class="p-hero">
+                  <p class="p-title"><span class="bad">Benvenuti nel sito ufficiale del Panificio Corti</span><span class="good">Panificio Corti</span></p>
+                  <p class="p-text"><span class="bad">Dal 1987 la nostra famiglia porta avanti con passione e dedizione la tradizione del pane fatto a mano, con farine selezionate e lievito madre.</span><span class="good">Pane a lievito madre, sfornato ogni mattina dalle 7.</span></p>
+                </div>
+                <div class="p-call"><span class="p-call-btn">Chiama</span><span class="p-call-btn wa">WhatsApp</span></div>
+                <p class="p-text p-more">Scopri la nostra storia, i nostri prodotti, le nostre specialità e tutte le novità del forno.</p>
+                <p class="p-phone">tel. 0341 000000</p>
+                <div class="p-hours p-hours-bottom">Orari: lun-sab 7:00-19:30</div>
+            </div></div>
+            <span class="ba-tag ba-before-tag">Prima</span><span class="ba-tag ba-after-tag">Dopo</span>
+            <div class="ba-handle" role="slider" tabindex="0" aria-label="Confronta prima e dopo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i class="ph ph-arrows-left-right"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="game-modal" data-game aria-labelledby="game-title">
+      <div class="game-modal-head">
+        <div><h2 id="game-title" class="no-split">Sfida: trova i 4 errori.</h2><p>Premi <strong>Inizia</strong> sul telefono, poi segui i fumetti.</p></div>
+        <button class="btn btn-ghost" type="button" data-close-game aria-label="Chiudi la sfida"><i class="ph ph-x"></i></button>
+      </div>
+        <div class="live-grid">
+          <div class="game-side">
+            <div class="game-score"><span><b data-found>0</b> di 4 trovati</span><span class="game-time"><i class="ph ph-timer"></i> <b data-time>0</b> s</span></div>
+            <ul class="found-list">
+              <li data-li="speed"><i class="ph ph-lightning"></i><div><b>Troppo lento</b><span>Ora si apre in un attimo.</span></div></li>
+              <li data-li="hours"><i class="ph ph-clock"></i><div><b>Orari nascosti</b><span>Aperto o chiuso, subito in cima.</span></div></li>
+              <li data-li="read"><i class="ph ph-eye"></i><div><b>Testo illeggibile</b><span>Contrasto e dimensioni giuste.</span></div></li>
+              <li data-li="call"><i class="ph ph-phone-call"></i><div><b>Nessun pulsante</b><span>Chiama e scrivi con un tocco.</span></div></li>
+            </ul>
+            <div class="fix-row">
+              <button class="btn btn-ghost" type="button" data-fix-all><i class="ph ph-magic-wand"></i> Mostrami la soluzione</button>
+              <button class="btn btn-ghost" type="button" data-fix-reset aria-label="Ricomincia la sfida"><i class="ph ph-arrow-counter-clockwise"></i></button>
+            </div>
+            <div class="game-win" data-win hidden>
+              <p><b>Sistemato in <span data-win-time>0 secondi</span>.</b> E il tuo sito, quanti errori ha?</p>
+              <a class="btn btn-primary" href="#test">Scoprilo col test</a>
+            </div>
+          </div>
+
+          <div class="phone-wrap">
+            <span class="demo-tag"><i class="ph ph-bug"></i> Sito di esempio, pieno di errori</span>
+            <div class="phone" data-phone>
+              <div class="phone-screen">
+                <div class="p-loader" aria-hidden="true"><span></span><em>Caricamento… 6,2 s</em></div>
+                <div class="p-hours p-hours-top"><i></i> Aperto ora · chiude alle 19:30</div>
+                <div class="p-hero">
+                  <p class="p-title"><span class="bad">Benvenuti nel sito ufficiale del Panificio Corti</span><span class="good">Panificio Corti</span></p>
+                  <p class="p-text"><span class="bad">Dal 1987 la nostra famiglia porta avanti con passione e dedizione la tradizione del pane fatto a mano, con farine selezionate e lievito madre.</span><span class="good">Pane a lievito madre, sfornato ogni mattina dalle 7.</span></p>
+                </div>
+                <div class="p-call"><span class="p-call-btn">Chiama</span><span class="p-call-btn wa">WhatsApp</span></div>
+                <p class="p-text p-more">Scopri la nostra storia, i nostri prodotti, le nostre specialità e tutte le novità del forno.</p>
+                <p class="p-phone">tel. 0341 000000</p>
+                <div class="p-hours p-hours-bottom">Orari: lun-sab 7:00-19:30</div>
+                <button class="hs" type="button" data-fix="speed" style="left:10px;top:10px" aria-label="Errore 1: il sito è troppo lento"></button>
+                <button class="hs" type="button" data-fix="read" style="right:12px;top:70px" aria-label="Errore 2: il testo non si legge"></button>
+                <button class="hs" type="button" data-fix="call" style="right:14px;bottom:92px" aria-label="Errore 3: manca un pulsante per contattare"></button>
+                <button class="hs" type="button" data-fix="hours" style="right:14px;bottom:16px" aria-label="Errore 4: gli orari sono nascosti"></button>
+                <div class="coach" data-coach aria-hidden="true"></div>
+                <div class="game-start" data-start>
+                  <i class="ph ph-magnifying-glass"></i>
+                  <b>Questo sito ha 4 errori.</b>
+                  <span>Riesci a trovarli tutti? Ti guido io, uno alla volta.</span>
+                  <button class="btn btn-primary" type="button" data-start-btn><i class="ph ph-play"></i> Inizia la sfida</button>
+                </div>
+              </div>
+            </div>
+            <p class="fix-log" aria-live="polite" data-fix-log>&gt;_ premi Inizia sul telefono</p>
+          </div>
+        </div>
+    </dialog>
+
+    <!-- 4: anteprima per mestiere -->
+    <section class="section" id="anteprima" data-nocta>
+      <div class="wrap pz-grid">
+        <div class="pz-controls">
+          <h2>Il tuo sito, in anteprima.</h2>
+          <p>Scrivi il nome della tua attività e scegli il mestiere: <strong>ogni mestiere ha il suo sito</strong>. L'anteprima è vera: prova a toccarla.</p>
+          <div class="pz-form">
+            <div>
+              <label for="pz-name">Nome dell'attività</label>
+              <input id="pz-name" type="text" maxlength="32" placeholder="Salone Elena" autocomplete="organization" data-pz-name>
+            </div>
+            <div>
+              <span id="pz-trade-label" style="font-size:14px;font-weight:500;display:block;margin-bottom:8px">Mestiere</span>
+              <div class="chips" role="group" aria-labelledby="pz-trade-label" data-pz-chips></div>
+            </div>
+          </div>
+          <div class="pz-out">
+            <a class="btn btn-primary" href="contatti.html" data-pz-send><i class="ph ph-paper-plane-tilt"></i> Lo voglio così</a>
+          </div>
+        </div>
+        <div data-scrub="enter" data-rise>
+          <span class="hint" style="margin-bottom:12px"><i class="ph ph-hand-tap"></i> Anteprima interattiva: tocca orari e pulsanti</span>
+          <div class="browser" aria-live="polite">
+            <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><div class="browser-url" data-pz-url>saloneelena.it</div></div>
+            <div class="tpl" data-pz-site></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5: lavori reali -->
+    <section class="section" id="lavori">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Siti veri, online adesso.</h2>
+          <p>Due attività della Brianza che oggi hanno <strong>un sito che lavora per loro</strong>. Tocca uno schermo per aprirlo.</p>
+        </div>
+        <div class="works">
+          <article class="work">
+            <a class="work-media" href="https://hairbarberrevolution.it" target="_blank" rel="noopener" aria-label="Apri il sito di Hair&amp;Barber Revolution in una nuova scheda" data-scrub="enter" data-rise>
+              <div class="laptop"><div class="laptop-screen"><img src="assets/work/hbr-desktop.webp" alt="" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+              <div class="laptop-base"></div>
+              <div class="phone-mini"><img src="assets/work/hbr-mtall.webp" alt="" loading="lazy" decoding="async" width="390" height="2400"></div>
+              <span class="open-badge"><i class="ph ph-arrow-up-right"></i> Apri il sito</span>
+            </a>
+            <div class="work-copy">
+              <h3>Hair&amp;Barber Revolution</h3>
+              <p class="work-meta"><i class="ph ph-map-pin"></i> Salone di acconciatura, Costa Masnaga (LC)</p>
+              <ul class="work-feats">
+                <li><i class="ph ph-calendar-check"></i> <span><strong>Prenotazione</strong> con un tocco</span></li>
+                <li><i class="ph ph-users-three"></i> <span>Il <strong>team</strong>, con foto e storie vere</span></li>
+                <li><i class="ph ph-star"></i> <span><strong>Recensioni</strong> e premi in evidenza</span></li>
+              </ul>
+              <a class="btn btn-ghost" href="https://hairbarberrevolution.it" target="_blank" rel="noopener">Apri il sito ↗</a>
+            </div>
+          </article>
+          <article class="work">
+            <a class="work-media" href="https://www.officinadelmakeupsnc.it" target="_blank" rel="noopener" aria-label="Apri il sito di Officina del Make-Up in una nuova scheda" data-scrub="enter" data-rise>
+              <div class="laptop"><div class="laptop-screen"><img src="assets/work/odm-desktop.webp" alt="" loading="lazy" decoding="async" width="1440" height="900"></div></div>
+              <div class="laptop-base"></div>
+              <div class="phone-mini"><img src="assets/work/odm-mtall.webp" alt="" loading="lazy" decoding="async" width="390" height="2400"></div>
+              <span class="open-badge"><i class="ph ph-arrow-up-right"></i> Apri il sito</span>
+            </a>
+            <div class="work-copy">
+              <h3>Officina del Make-Up</h3>
+              <p class="work-meta"><i class="ph ph-map-pin"></i> Profumeria e prodotti professionali, Bulciago (LC)</p>
+              <ul class="work-feats">
+                <li><i class="ph ph-storefront"></i> <span>Il <strong>negozio vero</strong>, in foto, dalla prima schermata</span></li>
+                <li><i class="ph ph-squares-four"></i> <span><strong>Catalogo</strong> per categorie: capelli, make-up, unghie</span></li>
+                <li><i class="ph ph-megaphone"></i> <span><strong>Novità e promozioni</strong> sempre aggiornate</span></li>
+              </ul>
+              <a class="btn btn-ghost" href="https://www.officinadelmakeupsnc.it" target="_blank" rel="noopener">Apri il sito ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="cta">
+      <div class="wrap reveal">
+        <h2>Hai visto abbastanza.</h2>
+        <p>Scrivimi in privato: ti dico cosa cambierei nel tuo sito, senza impegno.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="contatti.html">Parliamone</a>
+        </div>
+        <div class="mail-cta">
+          <a class="email-link" href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a>
+          <button class="copy-btn" type="button" data-copy-email>Copia</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="index.html" aria-label="TechSpectra, home"><svg viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>TechSpectra</a>
+          <p>Siti web su misura per aziende e attività locali. Ogni progetto si definisce insieme, in privato.</p>
+        </div>
+        <div class="footer-links">
+          <div><b>Pagine</b><a href="servizi.html">Servizi</a><a href="metodo.html">Metodo</a><a href="#lavori">Lavori</a><a href="contatti.html">Contatti</a></div>
+          <div><b>Contatti</b><a href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a><a href="contatti.html">Scrivimi</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span data-year>2026</span> TechSpectra</span><span>Siti web su misura per attività locali.</span></div>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
