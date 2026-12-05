@@ -53,6 +53,11 @@
             <div class="st"><span class="icon-badge"><i class="ph ph-check-circle"></i></span><h3>Controllo</h3><p>Telefono, computer, velocità, link. <strong>Niente esce se non funziona.</strong></p></div>
             <div class="st"><span class="icon-badge"><i class="ph ph-rocket-launch"></i></span><h3>Online</h3><p>Pubblico, configuro il dominio, <strong>ti spiego tutto</strong>.</p></div>
           </div>
+          <div class="st-nav">
+            <button class="btn btn-ghost" type="button" data-st-prev aria-label="Fase precedente"><i class="ph ph-arrow-left"></i></button>
+            <span class="st-count" data-st-count>1 / 5</span>
+            <button class="btn btn-primary" type="button" data-st-next>Fase successiva <i class="ph ph-arrow-right"></i></button>
+          </div>
         </div>
         <div class="scenes" aria-hidden="true" data-scrub="enter" data-rise>
           <div class="scene on">
@@ -179,11 +184,15 @@
         cur = (i + tabs.length) % tabs.length;
         tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === cur)); t.classList.toggle("done", k < cur); t.style.setProperty("--dur", `${DUR}ms`); });
         st.forEach((x, k) => x.classList.toggle("on", k === cur));
+        const cnt = story.querySelector("[data-st-count]"); if (cnt) cnt.textContent = `${cur + 1} / ${tabs.length}`;
+        const nx = story.querySelector("[data-st-next]"); if (nx) nx.innerHTML = cur === tabs.length - 1 ? 'Ricomincia <i class="ph ph-arrow-counter-clockwise"></i>' : 'Fase successiva <i class="ph ph-arrow-right"></i>';
         sc.forEach((x, k) => x.classList.toggle("on", k === cur));
         if (user) { paused = true; story.classList.add("paused"); }
         clearTimeout(timer);
         if (!paused && !reduce) timer = setTimeout(() => show(cur + 1), DUR);
       };
+      story.querySelector("[data-st-next]")?.addEventListener("click", () => show(cur + 1, true));
+      story.querySelector("[data-st-prev]")?.addEventListener("click", () => show(cur - 1, true));
       tabs.forEach((t, k) => {
         t.addEventListener("click", () => show(k, true));
         t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1, true); tabs[cur].focus(); } if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1, true); tabs[cur].focus(); } });

@@ -196,11 +196,32 @@
       el.classList.add("out");
       setTimeout(() => el.remove(), 300);
     };
+    // The tile's icon flies into the phone, then the piece appears.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fly = (tile, done) => {
+      if (reduce) return done();
+      const from = tile.querySelector(".ph").getBoundingClientRect();
+      const to = screen.getBoundingClientRect();
+      const ball = document.createElement("div");
+      ball.className = "fly-ball";
+      ball.innerHTML = tile.querySelector(".ph").outerHTML;
+      ball.style.left = `${from.left + from.width / 2 - 26}px`;
+      ball.style.top = `${from.top + from.height / 2 - 26}px`;
+      document.body.append(ball);
+      const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      const dy = to.top + Math.min(to.height * 0.7, 260) - (from.top + from.height / 2);
+      const anim = ball.animate([
+        { transform: "translate(0,0) scale(1)", opacity: 1 },
+        { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 120}px) scale(1.25) rotate(-12deg)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${dx}px, ${dy}px) scale(.4)`, opacity: 0.2 }
+      ], { duration: 650, easing: "cubic-bezier(.45,0,.2,1)" });
+      anim.onfinish = () => { ball.remove(); phone.classList.remove("bump"); void phone.offsetWidth; phone.classList.add("bump"); done(); };
+    };
     tiles.forEach((t) => t.addEventListener("click", () => {
       const on = t.getAttribute("aria-pressed") !== "true";
       t.setAttribute("aria-pressed", String(on));
-      on ? add(t.dataset.k) : remove(t.dataset.k);
-      update();
+      if (on) fly(t, () => { if (t.getAttribute("aria-pressed") === "true" && !screen.querySelector(`.pb[data-k="${t.dataset.k}"]`)) add(t.dataset.k); update(); });
+      else { remove(t.dataset.k); update(); }
     }));
     document.querySelector("[data-plan-reset]").addEventListener("click", () => {
       tiles.forEach((t) => { if (t.getAttribute("aria-pressed") === "true") { t.setAttribute("aria-pressed", "false"); remove(t.dataset.k); } });

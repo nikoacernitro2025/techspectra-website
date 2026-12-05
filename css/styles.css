@@ -1013,7 +1013,7 @@ strong,b.k{color:var(--ice);font-weight:600}
 .open-badge{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%) scale(.85);display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:99px;background:var(--ice);color:var(--ice-ink);font-weight:500;font-size:14px;opacity:0;transition:opacity .3s,transform .4s var(--ease);pointer-events:none;box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
 .work-media:hover .open-badge,.work-media:focus-visible .open-badge{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .work-media:focus-visible{outline:2px solid var(--ice);outline-offset:6px;border-radius:16px}
-@media (hover:none){.open-badge{opacity:1;transform:translate(-50%,-50%) scale(1);top:auto;bottom:56px;left:16px;transform:none}}
+@media (hover:none){.open-badge{opacity:1;top:12px;left:12px;bottom:auto;transform:none;padding:7px 12px;font-size:12px}}
 .work-feats li span{color:var(--muted)}
 
 @media (max-width:960px){
@@ -1208,6 +1208,83 @@ main>section+section{margin-top:-48px}
   .lp{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.sk,.sk-card{animation:none}.lp{transform:none}}
+
+/* ===== v9: la scritta grande che va nella barra ===== */
+.hero-brand{display:inline-flex;align-items:center;gap:.28em;font-weight:600;letter-spacing:-.045em;font-size:clamp(2.6rem,1.4rem + 4.4vw,5.2rem);line-height:1;margin-bottom:22px;transform-origin:0 0;will-change:transform,opacity}
+.hero-brand svg{height:.92em;width:auto}
+.hero-brand span{background:linear-gradient(180deg,#fff,#A8CFEA);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.hb-on .site-header .header-inner>.brand{opacity:var(--hb-nav,0);transition:opacity .15s}
+/* while the big wordmark travels up, the bar stays see-through so you can watch it arrive */
+html.hb-on .site-header,html.hb-on .site-header.is-scrolled{background:rgba(4,8,13,calc(var(--hb-nav,0) * .94));border-color:rgba(21,35,48,var(--hb-nav,0))}
+html.hb-on.menu-open .site-header{background:rgba(4,8,13,.94)}
+.h-hero .kinetic{font-size:clamp(2.1rem,1.3rem + 3vw,3.5rem)}
+@media (max-width:720px){.hero-brand{margin-bottom:16px}}
+
+/* ===== v9: Contatti su telefono, anteprima dentro la chat ===== */
+.lp.in-chat{flex:none;border:0;border-bottom:1px solid var(--line);border-radius:0;transform:none;box-shadow:none}
+.lp.in-chat .lp-bar{padding:6px 12px}
+.lp.in-chat .lp-site{padding:8px 12px 10px;min-height:0}
+.lp.in-chat .lp-nav{font-size:12.5px}
+.lp.in-chat .lp-hero{margin-top:6px}
+.lp.in-chat .lp-hero p{font:700 14px/1.15 var(--font);color:#14202B;margin-top:3px;min-height:0}
+.lp.in-chat .lp-feats{margin-top:6px}
+@media (max-width:960px){
+  .lp-wrap{display:none}
+  .contact h1{font-size:var(--s-31)}
+  .contact .convo{height:calc(100dvh - 96px);min-height:520px;order:1}
+  .contact{padding-top:16px}
+}
+
+/* ===== v9: Metodo, un unico pannello pulito ===== */
+.story2 .story-sticky{display:grid;grid-template-columns:1fr 1.15fr;grid-template-areas:"tabs tabs" "text scene" "nav scene";gap:20px 48px;align-items:center;padding:28px;border:1px solid var(--line-strong);border-radius:28px;background:linear-gradient(160deg,var(--surface),var(--bg) 70%);box-shadow:0 50px 100px -50px rgba(0,0,0,.8)}
+.story2 .story-sticky>div:first-child{display:contents}
+.story2 .tabs{grid-area:tabs;margin:0;padding:6px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.story2 .story-steps{grid-area:text;align-self:end}
+.story2 .scenes{grid-area:scene;height:min(56vh,420px)}
+.st-nav{grid-area:nav;display:flex;align-items:center;gap:12px;align-self:start}
+.st-count{font:400 13px var(--mono);color:var(--muted);min-width:44px;text-align:center}
+.st-nav .btn-ghost{width:46px;padding:0}
+@media (max-width:960px){
+  .story2 .story-sticky{grid-template-columns:1fr;grid-template-areas:"tabs" "scene" "text" "nav";gap:16px;padding:14px;border-radius:22px}
+  .story2 .story-steps{height:150px;align-self:start}
+  .story2 .scenes{height:340px}
+  .story2 .bub{font-size:13px;padding:9px 12px}
+  .story2 .chat{gap:8px}
+  .st-nav .btn-primary{flex:1}
+}
+
+/* ===== v9: Servizi, il pezzo vola nel telefono ===== */
+.fly-ball{position:fixed;z-index:95;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--ice);color:var(--ice-ink);font-size:26px;pointer-events:none;box-shadow:0 14px 30px -8px rgba(124,200,255,.7)}
+.ph2.bump{animation:phBump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes phBump{30%{scale:1.035}60%{scale:.99}}
+
+/* ===== v9: "e non solo questi" ===== */
+.more-works{margin-top:88px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:36px;border:1px solid var(--line-strong);border-radius:24px;background:linear-gradient(160deg,var(--surface),var(--bg))}
+.mw-deck{position:relative;height:240px;perspective:1100px}
+.mw-deck span{position:absolute;left:50%;top:50%;width:230px;height:150px;margin:-75px 0 0 -115px;border-radius:12px;background:#0E1A26;border:1px solid var(--line-strong);box-shadow:0 30px 50px -25px rgba(0,0,0,.8);padding:30px 14px 0;transform:rotateY(-18deg) rotateZ(calc((var(--i) - 2) * 6deg)) translate3d(calc((var(--i) - 2) * 26px),calc((var(--i) - 2) * -6px),calc(var(--i) * -12px));transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.mw-deck span::before{content:"";position:absolute;left:10px;top:11px;width:30px;height:7px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 7px,transparent 7px 11px)}
+.mw-deck span i{display:block;height:40px;border-radius:7px;background:linear-gradient(135deg,var(--c1,#13466B),var(--c2,#7CC8FF));opacity:.9}
+.mw-deck span:nth-child(1){--c1:#7C2D12;--c2:#F59E0B}.mw-deck span:nth-child(2){--c1:#14532D;--c2:#34D399}.mw-deck span:nth-child(3){--c1:#13466B;--c2:#7CC8FF}.mw-deck span:nth-child(4){--c1:#831843;--c2:#F472B6}.mw-deck span:nth-child(5){--c1:#1E293B;--c2:#94A3B8}
+.mw-deck span b{display:block;height:7px;border-radius:4px;background:var(--line-strong);margin-top:9px;width:80%}
+.mw-deck span b:nth-of-type(2){width:55%}.mw-deck span b:nth-of-type(3){width:68%}
+.more-works:hover .mw-deck span,.more-works:focus-within .mw-deck span{transform:rotateY(-6deg) rotateZ(calc((var(--i) - 2) * 10deg)) translate3d(calc((var(--i) - 2) * 62px),calc(max(var(--i) - 2, 2 - var(--i)) * 14px),calc(var(--i) * -6px))}
+.mw-copy h3{font-size:var(--s-31);letter-spacing:-.035em}
+.mw-copy p{color:var(--muted);margin:12px 0 22px}
+@media (hover:none){.more-works .mw-deck span{transform:rotateY(-6deg) rotateZ(calc((var(--i) - 2) * 9deg)) translate3d(calc((var(--i) - 2) * 34px),0,calc(var(--i) * -6px))}}
+@media (max-width:960px){.more-works{grid-template-columns:1fr;gap:24px;padding:24px;margin-top:56px}.mw-deck{height:190px}.mw-deck span{width:170px;height:112px;margin:-56px 0 0 -85px;padding-top:24px}.mw-deck span i{height:28px}}
+
+/* ===== v9: telefono stabile (anche Safari iPhone): le immagini lunghe non allungano più i riquadri ===== */
+.phone-mini{height:auto;min-height:0}
+.phone-mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone3d img{position:absolute;top:0;left:0;width:100%;height:auto}
+.phone3d{min-height:0;overflow:hidden}
+@media (max-width:720px){
+  .bridge{display:none}
+  main>section+section{margin-top:0}
+  main>section.section{padding:36px 0}
+  [data-rise]:not([data-rise="soft"]){transform:perspective(1200px) translate3d(0,calc((1 - var(--p,1)) * 36px),0) rotateX(calc((1 - var(--p,1)) * 14deg)) scale(calc(.96 + var(--p,1) * .04));opacity:calc(.35 + var(--p,1) * .65)}
+  [data-rise="soft"]{transform:translate3d(0,calc((1 - var(--p,1)) * 24px),0);opacity:calc(.3 + var(--p,1) * .7)}
+}
 
 /* ===== v8: prima e dopo ===== */
 .ba-grid{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}

@@ -15,78 +15,78 @@
 
   /* ---------- What the ghost knows about each kind of business ---------- */
   const TRADES = [
-    { key: "estetica", re: /estetist|estetic|beauty|unghie|nail|manicure|pedicure|ciglia|lash|spa\b|massagg|benessere/, label: "centro estetico", query: "centro estetico", icon: "sparkle", c: "#B83280", c2: "#F472B6", bg: "#FDF2F8",
+    { key: "estetica", re: /estetist|estetic|beauty|unghie|nail|manicure|pedicure|ciglia|lash|spa\b|massagg|benessere/, label: "centro estetico", art: "un centro estetico", query: "centro estetico", icon: "sparkle", c: "#B83280", c2: "#F472B6", bg: "#FDF2F8",
       services: [["flower-lotus", "Trattamenti viso"], ["hand", "Manicure e nail art"], ["drop", "Corpo e benessere"]],
       remark: "Un centro estetico: qui la gente sceglie con gli occhi. Metterei le foto dei trattamenti e la prenotazione online in primo piano.",
       names: ["Lumière", "Aura Beauty", "Velluto", "Petalo Beauty Lab", "Bellezza Pura"],
       wishes: ["foto prima e dopo dei trattamenti", "prenotazioni online anche la sera", "una pagina che trasmetta relax appena si apre"] },
-    { key: "parrucchiere", re: /parrucch|barbier|barber|hair|acconciat|salone/, label: "salone", query: "parrucchiere", icon: "scissors", c: "#9D174D", c2: "#EC4899", bg: "#FDF2F6",
+    { key: "parrucchiere", re: /parrucch|barbier|barber|hair|acconciat|salone/, label: "salone", art: "un salone", query: "parrucchiere", icon: "scissors", c: "#9D174D", c2: "#EC4899", bg: "#FDF2F6",
       services: [["scissors", "Taglio e piega"], ["paint-brush", "Colore"], ["user", "Barba e rasatura"]],
       remark: "Un salone: il classico \"hai un buco giovedì?\" si risolve con le prenotazioni online, anche di notte.",
       names: ["Forbici d'Oro", "Studio Ciocca", "Taglio Netto", "Barber 1987", "Salone Riflessi"],
       wishes: ["la galleria dei tagli fatti", "prenotazione con un tocco", "il team con le foto vere"] },
-    { key: "bar", re: /\bbar\b|caff|colazion|aperitiv|\bpub\b|birreria|enoteca/, label: "bar", query: "bar", icon: "coffee", c: "#B45309", c2: "#F59E0B", bg: "#FFF6E8",
+    { key: "bar", re: /\bbar\b|caff|colazion|aperitiv|\bpub\b|birreria|enoteca/, label: "bar", art: "un bar", query: "bar", icon: "coffee", c: "#B45309", c2: "#F59E0B", bg: "#FFF6E8",
       services: [["coffee", "Colazioni"], ["wine", "Aperitivi"], ["map-pin", "Dove siamo"]],
       remark: "Un bar: chi ti cerca vuole sapere solo due cose, se sei aperto e cosa trova. Orari e menu in prima pagina.",
       names: ["Caffè Centrale", "Il Bancone", "Bar della Piazza", "Tazzina", "Sottosopra"],
       wishes: ["orari sempre aggiornati", "il menu della colazione con le foto", "le serate e gli aperitivi in evidenza"] },
-    { key: "ristorante", re: /ristor|pizz|trattor|osteria|sushi|cucina|braceri|agritur|locanda/, label: "ristorante", query: "ristorante", icon: "fork-knife", c: "#B91C1C", c2: "#F97316", bg: "#FBF3EE",
+    { key: "ristorante", re: /ristor|pizz|trattor|osteria|sushi|cucina|braceri|agritur|locanda/, label: "ristorante", art: "un ristorante", query: "ristorante", icon: "fork-knife", c: "#B91C1C", c2: "#F97316", bg: "#FBF3EE",
       services: [["book-open", "Menu del giorno"], ["calendar-check", "Prenota un tavolo"], ["confetti", "Eventi e serate"]],
       remark: "Un ristorante: il menu deve far venire fame e il tavolo si deve prenotare senza telefonare.",
       names: ["Trattoria del Ponte", "Osteria Lume", "Il Grano", "Brace & Vino", "Da Nonna Lina"],
       wishes: ["il menu che aggiorno io ogni giorno", "prenotazione del tavolo online", "foto dei piatti che fanno venire fame"] },
-    { key: "forno", re: /panific|panett|forno|pasticc|gelat|dolci|cioccolat/, label: "forno", query: "panetteria", icon: "cookie", c: "#A16207", c2: "#FACC15", bg: "#FEF9EC",
+    { key: "forno", re: /panific|panett|forno|pasticc|gelat|dolci|cioccolat/, label: "forno", art: "un forno", query: "panetteria", icon: "cookie", c: "#A16207", c2: "#FACC15", bg: "#FEF9EC",
       services: [["bread", "Prodotti del giorno"], ["cake", "Torte su ordinazione"], ["clock", "Orari"]],
       remark: "Un forno o una pasticceria: le foto del bancone vendono da sole, e le torte su ordinazione si possono chiedere online.",
       names: ["Il Forno di Marta", "Lievito", "Dolce Sosta", "Crosta & Mollica", "Pasticceria Aurora"],
       wishes: ["le torte su ordinazione online", "le foto dei prodotti del giorno", "gli orari sempre in vista"] },
-    { key: "officina", re: /officin|meccan|carrozz|gommist|\bauto\b|moto\b|elettrauto/, label: "officina", query: "officina", icon: "wrench", c: "#1D4ED8", c2: "#38BDF8", bg: "#EEF2F8",
+    { key: "officina", re: /officin|meccan|carrozz|gommist|\bauto\b|moto\b|elettrauto/, label: "officina", art: "un'officina", query: "officina", icon: "wrench", c: "#1D4ED8", c2: "#38BDF8", bg: "#EEF2F8",
       services: [["wrench", "Tagliando"], ["tire", "Gomme"], ["engine", "Diagnosi"]],
       remark: "Un'officina: la gente vuole fiducia e tempi chiari. Servizi spiegati semplice e appuntamento online.",
       names: ["Officina Riva", "Motore Pulito", "Garage 22", "Officina Lario", "Pit Stop"],
       wishes: ["l'appuntamento online per il tagliando", "i servizi spiegati in modo semplice", "le recensioni dei clienti in vista"] },
-    { key: "palestra", re: /palestr|fitness|gym|yoga|pilates|crossfit|personal trainer|danza|arti marziali|box/, label: "palestra", query: "palestra", icon: "barbell", c: "#C2410C", c2: "#FB923C", bg: "#FFF4EC",
+    { key: "palestra", re: /palestr|fitness|gym|yoga|pilates|crossfit|personal trainer|danza|arti marziali|box/, label: "palestra", art: "una palestra", query: "palestra", icon: "barbell", c: "#C2410C", c2: "#FB923C", bg: "#FFF4EC",
       services: [["barbell", "Sala pesi"], ["users-three", "Corsi"], ["calendar", "Orari"]],
       remark: "Una palestra: orari dei corsi chiari e iscrizione senza fare la fila al bancone.",
       names: ["Palestra Nord", "Spinta", "Core Studio", "Tempo Fitness", "Forma"],
       wishes: ["il calendario dei corsi", "l'iscrizione online", "foto della sala e degli istruttori"] },
-    { key: "salute", re: /dentist|medic|fisioterap|psicolog|nutrizion|veterinar|farmaci|osteopat|ambulator|logoped/, label: "studio", query: "studio", icon: "first-aid", c: "#0F766E", c2: "#2DD4BF", bg: "#EEFBF8",
+    { key: "salute", re: /dentist|medic|fisioterap|psicolog|nutrizion|veterinar|farmaci|osteopat|ambulator|logoped/, label: "studio", art: "uno studio", query: "studio", icon: "first-aid", c: "#0F766E", c2: "#2DD4BF", bg: "#EEFBF8",
       services: [["stethoscope", "Visite"], ["calendar-check", "Prenota online"], ["shield-check", "Lo studio"]],
       remark: "Uno studio: qui conta la fiducia. Volti veri, spiegazioni chiare e prenotazione semplice.",
       names: ["Studio Sorriso", "Centro Equilibrio", "Studio Ferri", "Clinica Lario", "Respiro"],
       wishes: ["la prenotazione online delle visite", "le persone dello studio con le foto", "risposte chiare alle domande frequenti"] },
-    { key: "professionista", re: /avvoc|commercialist|notai|consulen|architett|geometr|ingegner|agenzia|assicuraz|immobiliar/, label: "studio", query: "studio", icon: "briefcase", c: "#334155", c2: "#64748B", bg: "#F3F5F8",
+    { key: "professionista", re: /avvoc|legal|commercialist|contabil|notai|consulen|architett|geometr|ingegner|agenzia|assicuraz|immobiliar/, label: "studio", art: "uno studio", query: "studio", icon: "briefcase", c: "#334155", c2: "#64748B", bg: "#F3F5F8",
       services: [["briefcase", "Servizi"], ["users", "Lo studio"], ["calendar-check", "Appuntamenti"]],
       remark: "Uno studio professionale: competenza spiegata in parole semplici e un primo contatto facilissimo.",
       names: ["Studio Ferri", "Lario Consulting", "Studio Associato Riva", "Punto Fermo", "Bussola"],
       wishes: ["i servizi spiegati in modo chiaro", "un modulo di contatto semplice", "lo studio e le persone che ci lavorano"] },
-    { key: "fiori", re: /fior|vivaio|piante|giardin/, label: "fioreria", query: "fiorista", icon: "flower-tulip", c: "#047857", c2: "#34D399", bg: "#EEFBF4",
+    { key: "fiori", re: /fior|vivaio|piante|giardin/, label: "fioreria", art: "una fioreria", query: "fiorista", icon: "flower-tulip", c: "#047857", c2: "#34D399", bg: "#EEFBF4",
       services: [["flower-tulip", "Bouquet"], ["gift", "Regali"], ["truck", "Consegne"]],
       remark: "Fiori e piante: è tutto colore. Metterei una galleria che cambia con le stagioni.",
       names: ["Fiori di Marta", "Petali", "Verde Vivo", "La Serra", "Bocciolo"],
       wishes: ["una galleria dei bouquet", "ordini per le consegne", "le novità di stagione"] },
-    { key: "negozio", re: /negoz|abbigl|boutique|scarpe|ottica|librer|profum|gioiell|ferrament|shop|emporio|cartoler|giocattol|merceria/, label: "negozio", query: "negozio", icon: "storefront", c: "#047857", c2: "#10B981", bg: "#EEFBF4",
+    { key: "negozio", re: /negoz|abbigl|boutique|scarpe|ottica|librer|profum|gioiell|ferrament|shop|emporio|cartoler|giocattol|merceria/, label: "negozio", art: "un negozio", query: "negozio", icon: "storefront", c: "#047857", c2: "#10B981", bg: "#EEFBF4",
       services: [["tag", "Novità"], ["storefront", "Il negozio"], ["clock", "Orari"]],
       remark: "Un negozio: il sito deve farti venire voglia di passare. Novità in vetrina e orari chiari.",
       names: ["Vetrina", "Emporio Lario", "La Bottega", "Spazio 9", "Filo & Bottone"],
       wishes: ["le novità della settimana", "un QR in vetrina che porta al sito", "orari e indicazioni sempre in vista"] },
-    { key: "artigiano", re: /idraul|elettric|edil|imbianc|falegn|serramen|impres|pulizi|caldai|termoidraul|muratore/, label: "impresa", query: "impresa", icon: "hammer", c: "#0E7490", c2: "#22D3EE", bg: "#ECFAFD",
+    { key: "artigiano", re: /idraul|elettric|edil|imbianc|falegn|serramen|impres|pulizi|caldai|termoidraul|muratore/, label: "impresa", art: "un'impresa", query: "impresa", icon: "hammer", c: "#0E7490", c2: "#22D3EE", bg: "#ECFAFD",
       services: [["hammer", "Lavori"], ["images", "Prima e dopo"], ["map-trifold", "Zona servita"]],
       remark: "Un'impresa: i lavori fatti convincono più di mille parole. Foto prima e dopo e una richiesta di sopralluogo facile.",
       names: ["Riva Impianti", "Casa Facile", "Lario Lavori", "Mani d'Oro", "Cantiere Pulito"],
       wishes: ["foto prima e dopo dei lavori", "una richiesta di sopralluogo semplice", "la zona in cui lavoro ben chiara"] },
-    { key: "creativo", re: /fotograf|video|tatu|tattoo|grafic|wedding|matrimon|musica|artista/, label: "studio creativo", query: "fotografo", icon: "camera", c: "#1F2937", c2: "#F59E0B", bg: "#F7F7F5",
+    { key: "creativo", re: /fotograf|video|tatu|tattoo|grafic|wedding|matrimon|musica|artista/, label: "studio creativo", art: "uno studio creativo", query: "fotografo", icon: "camera", c: "#1F2937", c2: "#F59E0B", bg: "#F7F7F5",
       services: [["images", "Portfolio"], ["sparkle", "Servizi"], ["chat-circle-dots", "Contatti"]],
       remark: "Un lavoro creativo: il portfolio è tutto. Grande, pulito, e un modo semplice per chiederti un lavoro.",
       names: ["Studio Lume", "Fotogramma", "Inchiostro", "Luce Naturale", "Frame 21"],
       wishes: ["un portfolio a tutto schermo", "le storie dietro i lavori", "un contatto veloce per i preventivi"] },
-    { key: "ospitalita", re: /hotel|b&b|bnb|bed and|affittacam|casa vacanz|ostello|camere/, label: "struttura", query: "b&b", icon: "bed", c: "#0369A1", c2: "#38BDF8", bg: "#EEF6FC",
+    { key: "ospitalita", re: /hotel|b&b|bnb|bed and|affittacam|casa vacanz|ostello|camere/, label: "struttura", art: "una struttura", query: "b&b", icon: "bed", c: "#0369A1", c2: "#38BDF8", bg: "#EEF6FC",
       services: [["bed", "Camere"], ["calendar-check", "Disponibilità"], ["map-pin", "Come arrivare"]],
       remark: "Ospitalità: le camere si scelgono dalle foto, e la richiesta di disponibilità deve essere immediata.",
       names: ["Casa sul Lago", "B&B Il Glicine", "Dimora Lario", "Ca' Serena", "Le Due Corti"],
       wishes: ["foto grandi delle camere", "la richiesta di disponibilità diretta", "più lingue per i turisti"] }
   ];
-  const GENERIC = { key: "generico", label: "attività", query: "", icon: "sparkle", c: "#0E7AC4", c2: "#7CC8FF", bg: "#F4F7FA",
+  const GENERIC = { key: "generico", label: "attività", art: "un'attività", query: "", icon: "sparkle", c: "#0E7AC4", c2: "#7CC8FF", bg: "#F4F7FA",
     services: [["images", "Chi siamo"], ["list-bullets", "Servizi"], ["chat-circle-dots", "Contatti"]],
     remark: "Bello. Ogni attività ha la sua storia: il sito deve raccontarla in cinque secondi.",
     names: ["Punto Fermo", "Officina delle Idee", "Lume", "Bottega 21", "Nord Est"],
@@ -118,7 +118,7 @@
     "Rifare il mio sito": { h: () => "Lo stesso lavoro. Un sito tutto nuovo.", cta: "Scopri di più", feat: [["sparkle", "Design nuovo"], ["lightning", "Velocissimo"]],
       remark: () => "Ottimo: tengo quello che funziona e rifaccio il resto, più veloce e più chiaro." },
     "Prenotazioni online": { h: () => "Prenota in due tocchi, anche di notte.", cta: "Prenota ora", feat: [["calendar-check", "Prenotazioni online"]],
-      remark: (t) => `Perfetto per un ${t.label}: meno telefonate, agenda più piena.` },
+      remark: (t) => `Perfetto per ${t.art}: meno telefonate, agenda più piena.` },
     "Farmi trovare su Google": { h: (b) => `Cerchi ${b.query || "noi"}${b.city ? ` a ${b.city}` : ""}? Eccoci.`, cta: "Vieni a trovarci", feat: [["google-logo", "Visibili su Google"]],
       remark: (t, b) => `Allora la parola magica è "${(b.query || t.query || "il tuo mestiere")}${b.city ? " " + b.city : ""}". È lì che ti devono trovare, e ci arriviamo.` },
     "Non lo so ancora": { h: () => "Qui ci sarà la frase giusta. La troviamo insieme.", cta: "Parliamone", feat: [["lightbulb", "Idee su misura"]],
@@ -145,6 +145,17 @@
 
   /* ---------- Live preview ---------- */
   const lp = document.querySelector("[data-lp]");
+  // On phones the preview lives inside the chat, pinned on top, so you see both at once.
+  if (lp) {
+    const home = lp.parentElement;
+    const mq = window.matchMedia("(max-width: 960px)");
+    const place = () => {
+      if (mq.matches) { root.querySelector(".convo-head").after(lp); lp.classList.add("in-chat"); }
+      else { home.append(lp); lp.classList.remove("in-chat"); }
+    };
+    place();
+    mq.addEventListener("change", place);
+  }
   const L = (sel) => lp?.querySelector(sel);
   const flash = (el) => { if (!el || reduce) return; el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); };
   const state = { name: "", biz: null, brand: "", need: "", message: "", feats: [] };
@@ -314,7 +325,7 @@
       renderPreview(); flash(L(".lp-site"));
       const t = theme();
       await bot(t.remark + (state.biz.city ? ` E a ${state.biz.city} ti faremo trovare da chi cerca "${state.biz.query || t.query} ${state.biz.city}".` : ""), 200);
-      await bot(`Guarda ${where()}: colori, intestazione e sezioni sono già pensati per un ${t.label}.`);
+      await bot(`Guarda ${where()}: colori, intestazione e sezioni sono già pensati per ${t.art}.`);
     } else {
       state.biz = { type: "", city: "", trade: GENERIC, query: "" };
       await bot("Nessun problema, resto sul generico. Puoi sempre dirmelo nell'email.");

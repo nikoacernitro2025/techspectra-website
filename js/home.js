@@ -38,6 +38,45 @@
     startHero();
   }
 
+  /* ---------- Big TechSpectra wordmark that flies into the navbar as you scroll ---------- */
+  const heroBrand = $("[data-hero-brand]");
+  const navBrand = $(".site-header .header-inner > .brand");
+  if (heroBrand && navBrand) {
+    document.documentElement.classList.add("hb-on");
+    let start = null, raf = 0;
+    const measure = () => {
+      heroBrand.style.transform = ""; heroBrand.style.opacity = "";
+      const hb = heroBrand.getBoundingClientRect(), nb = navBrand.getBoundingClientRect();
+      start = {
+        top: hb.top + window.scrollY, left: hb.left, h: hb.height,
+        navTop: nb.top, navLeft: nb.left, navH: nb.height
+      };
+      start.end = Math.max(60, start.top - start.navTop);
+      apply();
+    };
+    const apply = () => {
+      raf = 0;
+      if (!start) return;
+      const y = window.scrollY;
+      const p = Math.min(1, Math.max(0, y / start.end));
+      const e = 1 - Math.pow(1 - p, 2);
+      const scale = 1 - e * (1 - start.navH / start.h);
+      const dx = (start.navLeft - start.left) * e;
+      // Natural scroll moves it up; once p reaches 1 it sits exactly on the navbar logo.
+      const extraY = p >= 1 ? y - start.end : 0;
+      heroBrand.style.transform = `translate3d(${dx}px, ${extraY}px, 0) scale(${scale})`;
+      const fade = Math.min(1, Math.max(0, (p - 0.82) / 0.18));
+      heroBrand.style.opacity = String(1 - fade);
+      document.documentElement.style.setProperty("--hb-nav", fade.toFixed(3));
+    };
+    if (reduce) { document.documentElement.classList.remove("hb-on"); }
+    else {
+      heroReady.then(() => requestAnimationFrame(measure));
+      window.addEventListener("resize", () => requestAnimationFrame(measure));
+      window.addEventListener("scroll", apply, { passive: true });
+    }
+  }
+
   /* ---------- Kinetic hook ---------- */
   const kinetic = $("[data-kinetic]");
   if (kinetic) {
@@ -375,9 +414,21 @@
     };
     const fromEvent = (e) => { const r = ba.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
     let dragging = false;
-    ba.addEventListener("pointerdown", (e) => { touched = true; dragging = true; ba.setPointerCapture(e.pointerId); fromEvent(e); });
-    ba.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
-    ["pointerup", "pointercancel"].forEach((ev) => ba.addEventListener(ev, () => { dragging = false; }));
+    // Mouse: drag anywhere. Touch: only a clear horizontal swipe moves the handle,
+    // so scrolling the page with a finger on the phone never moves it by accident.
+    let sx = 0, sy = 0, candidate = false;
+    ba.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") { touched = true; dragging = true; ba.setPointerCapture(e.pointerId); fromEvent(e); return; }
+      candidate = true; sx = e.clientX; sy = e.clientY;
+    });
+    ba.addEventListener("pointermove", (e) => {
+      if (dragging) { fromEvent(e); return; }
+      if (!candidate) return;
+      const dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy);
+      if (dy > 8 && dy >= dx) { candidate = false; return; }
+      if (dx > 10 && dx > dy * 1.4) { candidate = false; touched = true; dragging = true; try { ba.setPointerCapture(e.pointerId); } catch {} fromEvent(e); }
+    });
+    ["pointerup", "pointercancel"].forEach((ev) => ba.addEventListener(ev, () => { dragging = false; candidate = false; }));
     handle.addEventListener("keydown", (e) => {
       const cur = Number(handle.getAttribute("aria-valuenow"));
       if (e.key === "ArrowLeft") { e.preventDefault(); touched = true; set(cur - 5); }
