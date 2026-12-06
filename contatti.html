@@ -9,10 +9,9 @@
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/bold.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -35,71 +34,169 @@
   </header>
 
   <main id="main">
-    <section class="page-hero" style="padding:0">
-      <div class="wrap contact">
-        <div class="contact-intro">
-          <h1>Mettiamo a fuoco la tua idea.</h1>
-          <p><strong>Non serve avere già tutto chiaro</strong>: bastano il contesto e una prima direzione. Ne parliamo <strong>in privato</strong>.</p>
-          <div class="lp-wrap">
-            <p class="lp-label"><i class="ph ph-sparkle"></i> Il tuo sito prende forma mentre parliamo</p>
-            <div class="lp" data-lp aria-live="polite" aria-label="Anteprima del tuo sito">
-              <div class="lp-bar" aria-hidden="true"><i></i><i></i><i></i><span data-lp-url>iltuosito.it</span><em data-lp-state>in costruzione</em></div>
-              <div class="lp-site">
-                <div class="lp-nav"><b data-lp-brand><span class="sk" style="width:90px"></span></b><span><i></i><i></i><i></i></span></div>
-                <div class="lp-hero">
-                  <div class="lp-copy">
-                    <small data-lp-place><span class="sk" style="width:70px;height:8px"></span></small>
-                    <p data-lp-h><span class="sk" style="width:85%"></span><span class="sk" style="width:60%"></span></p>
-                    <span class="lp-btn" data-lp-cta>Contattaci</span>
-                  </div>
-                  <div class="lp-visual" data-lp-visual></div>
-                </div>
-                <div class="lp-feats" data-lp-feats></div>
-                <div class="lp-blocks" data-lp-blocks><span class="sk-card"></span><span class="sk-card"></span><span class="sk-card"></span></div>
-                <p class="lp-tag" data-lp-tag></p>
-              </div>
-            </div>
-          </div>
-          <div class="mail-cta" style="justify-content:flex-start;margin-top:28px">
-            <a class="email-link" href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a>
-            <button class="copy-btn" type="button" data-copy-email>Copia</button>
-          </div>
-          <ul class="contact-points">
-            <li><i class="ph ph-envelope-simple" style="font-size:22px;color:var(--ice)"></i><div><b>Rispondo personalmente</b>Leggo ogni email io.</div></li>
-            <li><i class="ph ph-handshake" style="font-size:22px;color:var(--ice)"></i><div><b>Senza impegno</b>Prima capiamo cosa ti serve, poi decidi tu.</div></li>
-            <li><i class="ph ph-lock-simple" style="font-size:22px;color:var(--ice)"></i><div><b>Nessun dato salvato</b>La chat prepara solo l'email: la invii tu.</div></li>
-          </ul>
+    <section class="page-hero mc-page" data-nocta>
+      <div class="wrap">
+        <div class="mc-head">
+          <span class="emblem" data-solid aria-hidden="true"><i class="ph-bold ph-paper-plane-tilt"></i></span>
+          <h1>Scrivimi. Rispondo io.</h1>
+          <p><strong>Tre tocchi</strong> e la tua email si scrive da sola. La mandi tu, arriva <strong>dritta a me</strong>.</p>
+          <ol class="mc-progress" aria-hidden="true"><li data-p="1"><span>1</span>Il sito</li><li data-p="2"><span>2</span>Cosa serve</li><li data-p="3"><span>3</span>Chi sei</li><li data-p="4"><i class="ph ph-paper-plane-tilt"></i>Invia</li></ol>
         </div>
 
-        <div class="convo" data-convo data-scrub="enter" data-rise>
-          <div class="convo-head">
-            <svg viewBox="16 10 68 84" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>
-            <div><b>TechSpectra</b><small>ti aiuto a scrivere l'email</small></div>
-          </div>
-          <div class="convo-log" data-log role="log" aria-live="polite"></div>
-          <div class="convo-input" data-input></div>
-          <noscript><p style="padding:16px">Scrivimi direttamente a <a class="link" href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a>.</p></noscript>
+        <div class="mc">
+          <form class="mc-form" data-mc>
+            <fieldset class="mc-step">
+              <legend><span>1</span> Hai già un sito?</legend>
+              <div class="mc-seg" role="radiogroup" aria-label="Hai già un sito?">
+                <button type="button" role="radio" aria-checked="false" data-has="si"><i class="ph ph-globe-simple"></i> Sì, ce l'ho</button>
+                <button type="button" role="radio" aria-checked="false" data-has="no"><i class="ph ph-plus-circle"></i> Non ancora</button>
+              </div>
+              <div class="mc-url" data-url-row hidden>
+                <label for="mc-url">Indirizzo del sito</label>
+                <input id="mc-url" type="text" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="iltuosito.it" data-mc-url>
+              </div>
+            </fieldset>
+
+            <fieldset class="mc-step">
+              <legend><span>2</span> Di cosa avresti bisogno?</legend>
+              <div class="chips" data-needs>
+                <button class="chip" type="button" aria-pressed="false"><i class="ph ph-browser"></i>Un sito nuovo</button>
+                <button class="chip" type="button" aria-pressed="false"><i class="ph ph-arrows-clockwise"></i>Rifare il mio sito</button>
+                <button class="chip" type="button" aria-pressed="false"><i class="ph ph-calendar-check"></i>Prenotazioni online</button>
+                <button class="chip" type="button" aria-pressed="false"><i class="ph ph-magnifying-glass"></i>Farmi trovare su Google</button>
+                <button class="chip" type="button" aria-pressed="false"><i class="ph ph-chat-circle-dots"></i>Solo un consiglio</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="mc-step">
+              <legend><span>3</span> Chi sei?</legend>
+              <div class="mc-two">
+                <div><label for="mc-name">Il tuo nome</label><input id="mc-name" type="text" autocomplete="name" placeholder="Giulia" data-mc-name></div>
+                <div><label for="mc-biz">Attività e città</label><input id="mc-biz" type="text" autocomplete="organization" placeholder="Parrucchiera a Lecco" data-mc-biz></div>
+              </div>
+              <label for="mc-msg">Vuoi aggiungere qualcosa? <small>(facoltativo)</small></label>
+              <textarea id="mc-msg" rows="3" placeholder="Vorrei che i clienti prenotassero dal telefono…" data-mc-msg></textarea>
+              <label class="mc-attach" data-attach hidden><input type="checkbox" checked data-attach-box> <span>Allega il risultato dell'analisi di <b data-attach-host></b></span></label>
+            </fieldset>
+          </form>
+
+          <aside class="mc-side">
+            <div class="mc-mail" aria-live="polite">
+              <button class="mc-mail-bar" type="button" data-mc-toggle aria-expanded="false"><i class="ph ph-envelope-simple"></i> <span>La tua email</span> <em data-mc-state>in scrittura…</em><i class="ph ph-caret-up mc-caret"></i></button>
+              <dl><dt>A</dt><dd>techspectrapc@gmail.com</dd><dt>Oggetto</dt><dd data-mc-subject></dd></dl>
+              <pre data-mc-body></pre>
+              <div class="mc-actions">
+                <a class="btn btn-primary" href="mailto:techspectrapc@gmail.com" data-mc-send><i class="ph ph-paper-plane-tilt"></i> Apri e invia</a>
+                <button class="btn btn-ghost" type="button" data-mc-copy><i class="ph ph-copy"></i> Copia</button>
+              </div>
+            </div>
+            <div class="mail-cta mc-direct">
+              <span>Oppure scrivi direttamente a</span>
+              <a class="email-link" href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a>
+              <button class="copy-btn" type="button" data-copy-email>Copia</button>
+            </div>
+          </aside>
         </div>
+
+        <ul class="mc-points">
+          <li><i class="ph ph-user-focus"></i><div><b>Leggo io ogni email</b><span>Nessun centralino, nessun intermediario.</span></div></li>
+          <li><i class="ph ph-handshake"></i><div><b>Senza impegno</b><span>Prima capiamo cosa ti serve, poi decidi tu.</span></div></li>
+          <li><i class="ph ph-lock-simple"></i><div><b>Nessun dato salvato</b><span>Questa pagina prepara solo il testo: la invii tu.</span></div></li>
+          <li><i class="ph ph-chats-circle"></i><div><b>Preferisci chiacchierare?</b><span><a class="link" href="index.html#anteprima">Prova la chat</a>: disegna la bozza del tuo sito.</span></div></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-top">
+      <div class="ft-cta">
         <div>
-          <a class="brand" href="index.html" aria-label="TechSpectra, home"><svg viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>TechSpectra</a>
-          <p>Siti web su misura per aziende e attività locali. Ogni progetto si definisce insieme, in privato.</p>
+          <b>Hai un'idea? Parliamone.</b>
+          <span>Due righe bastano. Ti rispondo io, senza impegno.</span>
         </div>
-        <div class="footer-links">
-          <div><b>Pagine</b><a href="servizi.html">Servizi</a><a href="metodo.html">Metodo</a><a href="index.html#lavori">Lavori</a><a href="contatti.html">Contatti</a></div>
-          <div><b>Contatti</b><a href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a><a href="contatti.html">Scrivimi</a></div>
-        </div>
+        <a class="btn btn-primary" href="contatti.html"><i class="ph ph-paper-plane-tilt"></i> Scrivimi</a>
       </div>
-      <div class="footer-bottom"><span>© <span data-year>2026</span> TechSpectra</span><span>Siti web su misura per attività locali.</span></div>
+      <div class="ft-grid">
+        <div class="ft-brand">
+          <a class="brand" href="index.html" aria-label="TechSpectra, home"><svg viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>TechSpectra</a>
+          <p>Siti su misura per attività locali. Veloci, belli sul telefono, fatti per farti contattare.</p>
+        </div>
+        <div class="ft-col"><b>Pagine</b><a href="index.html">Home</a><a href="servizi.html">Servizi</a><a href="metodo.html">Metodo</a><a href="index.html#lavori">Lavori</a></div>
+        <div class="ft-col"><b>Contatti</b><a href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a><a href="contatti.html">Scrivimi</a><a href="index.html#anteprima">Disegna il tuo sito</a></div>
+        <div class="ft-col"><b>Legale</b><a href="privacy.html">Privacy e cookie</a><button class="ft-link" type="button" data-info-open>Avviso privacy</button></div>
+      </div>
+      <div class="ft-bottom">
+        <span>© <span data-year>2026</span> TechSpectra</span>
+        <span class="ft-badge"><i class="ph ph-cookie"></i> Nessun cookie di profilazione</span>
+        <button class="ft-top" type="button" data-to-top aria-label="Torna su"><i class="ph ph-arrow-up"></i></button>
+      </div>
     </div>
+    <svg class="ft-ghost" viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
   </footer>
   <script src="js/script.js"></script>
-  <script src="js/chat.js"></script>
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const form = $("[data-mc]");
+    const st = { has: "", needs: [] };
+    const mailBox = $(".mc-mail");
+    $("[data-mc-toggle]").addEventListener("click", (e) => { const open = !mailBox.classList.contains("open"); mailBox.classList.toggle("open", open); e.currentTarget.setAttribute("aria-expanded", String(open)); });
+    const subjEl = $("[data-mc-subject]"), bodyEl = $("[data-mc-body]"), send = $("[data-mc-send]"), state = $("[data-mc-state]");
+    let analysis = null;
+    try { analysis = JSON.parse(sessionStorage.getItem("ts-analysis") || "null"); } catch {}
+    if (analysis) { $("[data-attach]").hidden = false; $("[data-attach-host]").textContent = analysis.host; }
+
+    const val = (s) => $(s).value.trim();
+    const build = () => {
+      const name = val("[data-mc-name]"), biz = val("[data-mc-biz]"), msg = val("[data-mc-msg]"), url = val("[data-mc-url]");
+      const subject = biz ? `Nuovo progetto: ${biz}` : st.needs.length ? `Richiesta: ${st.needs[0].toLowerCase()}` : "Vorrei parlare del mio sito";
+      const lines = ["Ciao TechSpectra,", ""];
+      if (biz) lines.push(`sono ${name || "…"}, ${biz}.`); else if (name) lines.push(`sono ${name}.`);
+      if (st.has === "si") lines.push(url ? `Il mio sito attuale è ${url}.` : "Ho già un sito.");
+      if (st.has === "no") lines.push("Non ho ancora un sito.");
+      if (st.needs.length) lines.push(`Mi interessa: ${st.needs.join(", ").toLowerCase()}.`);
+      if (msg) lines.push("", msg);
+      if (analysis && $("[data-attach-box]").checked && !$("[data-attach]").hidden) lines.push("", `Risultato dell'analisi di ${analysis.host}: ${analysis.good} controlli su ${analysis.total} superati.`, analysis.summary);
+      lines.push("", "Mi dici cosa ne pensi?", "", name || "");
+      const body = lines.join("\n").trim();
+      subjEl.textContent = subject; bodyEl.textContent = body;
+      send.href = window.tsMailto ? window.tsMailto(subject, body) : `mailto:techspectrapc@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const ready = Boolean(name && (biz || st.needs.length || msg));
+      state.textContent = ready ? "pronta da inviare" : "in scrittura…";
+      if (ready && !state.classList.contains("ready")) { mailBox.classList.remove("sealed"); void mailBox.offsetWidth; mailBox.classList.add("sealed"); }
+      state.classList.toggle("ready", ready);
+      // Steps light up as you complete them.
+      const steps = [!!st.has, st.needs.length > 0, !!(name && biz), ready];
+      $$(".mc-step").forEach((f, i) => f.classList.toggle("done", steps[i]));
+      $$(".mc-progress li").forEach((li, i) => li.classList.toggle("done", steps[i]));
+      return { subject, body };
+    };
+
+    $$("[data-has]").forEach((b) => b.addEventListener("click", () => {
+      st.has = b.dataset.has;
+      $$("[data-has]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      $("[data-url-row]").hidden = st.has !== "si";
+      if (st.has === "si" && !analysis) $("[data-mc-url]").focus();
+      if (st.has === "si" && analysis && !val("[data-mc-url]")) $("[data-mc-url]").value = analysis.host;
+      build();
+    }));
+    $$("[data-needs] .chip").forEach((c) => c.addEventListener("click", () => {
+      const on = c.getAttribute("aria-pressed") !== "true";
+      c.setAttribute("aria-pressed", String(on));
+      const label = c.textContent.trim();
+      st.needs = on ? [...st.needs, label] : st.needs.filter((n) => n !== label);
+      build();
+    }));
+    form.addEventListener("input", build);
+    form.addEventListener("submit", (e) => e.preventDefault());
+    $("[data-mc-copy]").addEventListener("click", async () => {
+      const { subject, body } = build();
+      try { await navigator.clipboard.writeText(`A: techspectrapc@gmail.com\nOggetto: ${subject}\n\n${body}`); window.tsToast?.("Testo copiato"); } catch { window.tsToast?.("Copia non riuscita"); }
+    });
+    build();
+  })();
+  </script>
 </body>
 </html>

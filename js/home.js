@@ -41,7 +41,8 @@
   /* ---------- Big TechSpectra wordmark that flies into the navbar as you scroll ---------- */
   const heroBrand = $("[data-hero-brand]");
   const navBrand = $(".site-header .header-inner > .brand");
-  if (heroBrand && navBrand) {
+  // On phones the logo stays put in the bar: a flying wordmark there hid the logo under the solid header.
+  if (heroBrand && navBrand && window.innerWidth > 960) {
     document.documentElement.classList.add("hb-on");
     let start = null, raf = 0;
     const measure = () => {
@@ -110,7 +111,7 @@
       "Il 53% delle visite da telefono si perde se il sito ci mette più di 3 secondi. Dato di Google.",
       "Un sito vecchio fa pensare che tu sia chiuso. Anche se lavori ogni giorno.",
       "Lavoro dietro le quinte. Il protagonista è la tua attività.",
-      ">_ fai il test qui sotto: in 30 secondi sai come sta il tuo sito.",
+      ">_ scorri giù: correggi un sito con un tocco, poi metti alla prova il tuo.",
       "Non mordo. Scrivo solo codice.",
       "Questi due siti? Li ho fatti io. Scorri e guardali da vicino."
     ];
@@ -118,66 +119,51 @@
     ghost.addEventListener("click", () => {
       bubble.textContent = lines[n++ % lines.length];
       bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+      clearTimeout(bubble._t); bubble._t = setTimeout(() => bubble.classList.remove("pop"), 4500);
       ghost.classList.remove("boo"); void ghost.offsetWidth; ghost.classList.add("boo");
     });
   }
 
-  /* ---------- Error cards: drag either way, or use the button ---------- */
-  const stack = $("[data-stack]");
-  if (stack) {
-    const cards = $$(".s-card", stack);
-    const bars = $$(".stack-progress i");
-    const order = cards.map((_, k) => k);
-    const layout = () => {
-      order.forEach((idx, depth) => {
-        const c = cards[idx];
-        c.style.setProperty("--depth", Math.min(depth, 3));
-        c.style.zIndex = String(cards.length - depth);
-        c.setAttribute("aria-hidden", depth === 0 ? "false" : "true");
-        c.inert = depth !== 0;
-      });
-      bars.forEach((b, k) => b.classList.toggle("on", k <= order[0]));
+  /* ---------- The ghost as a real 3D solid: stacked slices you can spin with a finger ---------- */
+  const g3 = $(".ghost3d");
+  if (g3 && !reduce) {
+    const svg = $("svg", g3);
+    const solid = document.createElement("span");
+    solid.className = "g3d"; solid.setAttribute("aria-hidden", "true");
+    const N = 14, DEPTH = 1.6;
+    for (let i = N - 1; i >= 0; i--) {
+      const s = svg.cloneNode(true);
+      s.classList.add("g3d-l");
+      if (i > 0) s.classList.add("g3d-side");
+      s.style.transform = `translateZ(${((N - 1) / 2 - i) * DEPTH}px)`;
+      solid.append(s);
+    }
+    svg.replaceWith(solid);
+    let spin = 0, vel = 0, drag = null, raf = 0, inView = true, t0 = performance.now();
+    const frame = (now) => {
+      raf = 0;
+      if (!inView) return;
+      if (!drag) { vel *= 0.92; spin += vel; spin *= 0.96; } // springs back to face you
+      spin = Math.max(-70, Math.min(70, spin));
+      const idle = Math.sin((now - t0) / 1600) * 22; // gentle sway when nobody touches it
+      const tilt = Number(document.documentElement.style.getPropertyValue("--tiltx")) || 0;
+      solid.style.setProperty("--spin", `${(spin + idle + tilt * 40).toFixed(1)}deg`);
+      raf = requestAnimationFrame(frame);
     };
-    const next = (dir = 1) => {
-      const top = cards[order[0]];
-      top.classList.add("fly");
-      top.style.transform = reduce ? "" : `translate3d(${dir * 125}%, -4%, 0) rotate(${dir * 14}deg)`;
-      top.style.opacity = "0";
-      setTimeout(() => {
-        top.classList.remove("fly");
-        top.style.transform = ""; top.style.opacity = "";
-        order.push(order.shift());
-        layout();
-      }, reduce ? 0 : 300);
-    };
-    const prev = () => { order.unshift(order.pop()); layout(); };
-    let startX = 0, dx = 0, dragging = false, active = null;
-    stack.addEventListener("pointerdown", (e) => {
-      active = cards[order[0]];
-      if (!active.contains(e.target)) return;
-      dragging = true; startX = e.clientX; dx = 0;
-      active.classList.add("dragging");
-      active.setPointerCapture(e.pointerId);
-    });
-    stack.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      dx = e.clientX - startX;
-      active.style.transform = `translate3d(${dx}px, 0, 0) rotate(${dx / 22}deg)`;
-    });
-    const end = () => {
-      if (!dragging) return;
-      dragging = false;
-      active.classList.remove("dragging");
-      if (Math.abs(dx) > 80) next(Math.sign(dx)); else active.style.transform = "";
-    };
-    stack.addEventListener("pointerup", end);
-    stack.addEventListener("pointercancel", end);
-    stack.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); next(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
-    });
-    $("[data-stack-next]")?.addEventListener("click", () => next(1));
-    layout();
+    const kick = () => { if (!raf && inView) raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; kick(); }).observe(g3);
+    // Horizontal drag spins it (vertical still scrolls the page); a simple tap still makes it talk.
+    g3.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, last: e.clientX, moved: false }; });
+    window.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.last; drag.last = e.clientX;
+      if (Math.abs(e.clientX - drag.x) > 6) drag.moved = true;
+      spin += dx * 0.9; vel = dx * 0.9;
+    }, { passive: true });
+    window.addEventListener("pointerup", () => { if (drag?.moved) g3.dataset.dragged = "1"; drag = null; });
+    window.addEventListener("pointercancel", () => { drag = null; });
+    g3.addEventListener("click", (e) => { if (g3.dataset.dragged) { delete g3.dataset.dragged; e.stopImmediatePropagation(); } }, true);
+    kick();
   }
 
   /* ---------- Find-the-errors game: start screen, then one error at a time ---------- */
@@ -281,182 +267,6 @@
     });
   }
 
-  /* ---------- Per-trade previews: each trade gets its own layout ---------- */
-  const pz = $("[data-pz-site]");
-  if (pz) {
-    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const T = {
-      "Parrucchiere": {
-        icon: "scissors", ph: "Salone Elena", bg: "#FDF2F6", acc: "#9D174D", font: "var(--font)", rad: "99px",
-        nav: ["Servizi", "Galleria", "Prenota"],
-        hero: (n) => `<span class="t-k"><i class="ph ph-sparkle"></i> ${n}</span><p class="t-h">Scegli l'orario. Al resto pensiamo noi.</p>`,
-        body: () => `<div class="t-days"><span>Lun<b>12</b></span><span class="on">Mar<b>13</b></span><span>Mer<b>14</b></span><span>Gio<b>15</b></span><span>Ven<b>16</b></span></div>
-          <div class="t-slots" data-slots><button type="button" aria-pressed="false">9:00</button><button type="button" aria-pressed="true">10:30</button><button type="button" aria-pressed="false">11:15</button><button type="button" aria-pressed="false">15:00</button><button type="button" aria-pressed="false">17:45</button></div>
-          <button class="t-btn" type="button" style="width:100%;justify-content:center"><i class="ph ph-calendar-check"></i> Prenota alle <span data-slot>10:30</span></button>`
-      },
-      "Bar e caffè": {
-        icon: "coffee", ph: "Bar Centrale", bg: "#FFF6E8", acc: "#B45309", font: "var(--font)", rad: "12px",
-        nav: ["Menu", "Orari", "Dove siamo"],
-        hero: (n) => `<span class="t-k"><i class="ph ph-sun-horizon"></i> Aperti dalle 6:30</span><p class="t-h">La colazione che ti aspetta, da ${n}.</p><button class="t-btn" type="button"><i class="ph ph-list"></i> Vedi il menu</button>`,
-        body: () => `<div class="t-open"><span class="dot"></span><div><b>Aperto ora</b><br><small>Chiude alle 20:00</small></div><i class="ph ph-map-pin" style="margin-left:auto;font-size:22px;color:var(--acc)"></i></div>
-          <div class="t-row" style="margin-top:10px"><div class="t-card"><i class="ph ph-coffee"></i><div><b>Espresso e cappuccino</b><small>La miscela della casa</small></div></div><div class="t-card"><i class="ph ph-cookie"></i><div><b>Brioche del giorno</b><small>Sfornate ogni mattina</small></div></div></div>`
-      },
-      "Ristorante": {
-        icon: "fork-knife", ph: "Trattoria del Ponte", bg: "#FBF3EE", acc: "#991B1B", font: "Georgia, 'Times New Roman', serif", rad: "4px",
-        nav: ["Menu", "Prenota", "Contatti"],
-        hero: (n) => `<span class="t-k" style="font-family:var(--font)"><i class="ph ph-wine"></i> Cucina di casa</span><p class="t-h" style="font-weight:400;letter-spacing:-.01em">${n}</p>`,
-        body: () => `<div class="t-menu"><div><span>Risotto allo zafferano</span><small>primo</small></div><div><span>Brasato con polenta</span><small>secondo</small></div><div><span>Torta di nonna Lina</span><small>dolce</small></div></div>
-          <div class="t-counter" style="font-family:var(--font)"><span>Tavolo per</span><button type="button" data-cnt="-1" aria-label="Meno persone">−</button><b data-cnt-v>2</b><button type="button" data-cnt="1" aria-label="Più persone">+</button><button class="t-btn" type="button" style="margin:0 0 0 auto"><i class="ph ph-check"></i> Prenota</button></div>`
-      },
-      "Officina": {
-        icon: "wrench", ph: "Officina Riva", bg: "#EEF2F6", acc: "#1D4ED8", font: "var(--font)", rad: "8px",
-        nav: ["Servizi", "Chi siamo", "Contatti"],
-        hero: (n) => `<span class="t-k"><i class="ph ph-car"></i> ${n}</span><p class="t-h">La tua auto in mani sicure.</p>`,
-        body: () => `<div class="t-row"><div class="t-card"><i class="ph ph-wrench"></i><div><b>Tagliando</b><small>Con promemoria via email</small></div><i class="ph ph-caret-right" style="margin-left:auto;font-size:16px"></i></div><div class="t-card"><i class="ph ph-tire"></i><div><b>Gomme e cambio stagione</b><small>Deposito incluso</small></div><i class="ph ph-caret-right" style="margin-left:auto;font-size:16px"></i></div><div class="t-card"><i class="ph ph-engine"></i><div><b>Diagnosi</b><small>Ti spieghiamo cosa c'è da fare</small></div><i class="ph ph-caret-right" style="margin-left:auto;font-size:16px"></i></div></div>
-          <button class="t-btn" type="button" style="width:100%;justify-content:center"><i class="ph ph-calendar-plus"></i> Chiedi un appuntamento</button>`
-      },
-      "Negozio": {
-        icon: "storefront", ph: "Fiori di Marta", bg: "#EEFBF4", acc: "#047857", font: "var(--font)", rad: "99px",
-        nav: ["Novità", "Negozio", "Orari"],
-        hero: (n) => `<span class="t-k"><i class="ph ph-tag"></i> Nuovi arrivi</span><p class="t-h">${n}: passa a trovarci, o guarda prima qui.</p>`,
-        body: () => `<div class="t-grid"><div class="t-prod" style="background:linear-gradient(135deg,#34D399,#047857)"><i class="ph ph-flower-tulip"></i><small>Primavera</small></div><div class="t-prod" style="background:linear-gradient(135deg,#FBBF24,#D97706)"><i class="ph ph-sun"></i><small>Girasoli</small></div><div class="t-prod" style="background:linear-gradient(135deg,#F472B6,#BE185D)"><i class="ph ph-heart"></i><small>Regali</small></div></div>
-          <div class="t-card" style="margin-top:10px"><i class="ph ph-qr-code"></i><div><b>QR in vetrina</b><small>Dal negozio al sito in un attimo</small></div></div>`
-      },
-      "Studio professionale": {
-        icon: "briefcase", ph: "Studio Ferri", bg: "#F3F5F8", acc: "#334155", font: "var(--font)", rad: "6px",
-        nav: ["Servizi", "Lo studio", "Contatti"],
-        hero: (n) => `<span class="t-k"><i class="ph ph-seal-check"></i> ${n}</span><p class="t-h">Competenza, spiegata con chiarezza.</p>`,
-        body: () => `<div class="t-team"><div><i>LF</i><b>Laura</b><br><small>Titolare</small></div><div><i>MB</i><b>Marco</b><br><small>Consulente</small></div><div><i>SG</i><b>Sara</b><br><small>Segreteria</small></div></div>
-          <button class="t-btn" type="button" style="width:100%;justify-content:center"><i class="ph ph-handshake"></i> Fissa un primo incontro</button>`
-      },
-      "Palestra": {
-        icon: "barbell", ph: "Palestra Nord", bg: "#FFF4EC", acc: "#C2410C", font: "var(--font)", rad: "10px",
-        nav: ["Corsi", "Orari", "Iscriviti"],
-        hero: (n) => `<span class="t-k"><i class="ph ph-lightning"></i> ${n}</span><p class="t-h" style="text-transform:uppercase;letter-spacing:-.01em">Inizia oggi.</p>`,
-        body: () => `<div class="t-sched"><span class="h"></span><span class="h">Lun</span><span class="h">Mar</span><span class="h">Mer</span><span class="h">Gio</span><span class="h">18:00</span><span class="c">Pilates</span><span>-</span><span class="c">Pilates</span><span>-</span><span class="h">19:00</span><span>-</span><span class="c">Boxe</span><span>-</span><span class="c">Boxe</span><span class="h">20:00</span><span class="c">Functional</span><span class="c">Yoga</span><span class="c">Functional</span><span class="c">Yoga</span></div>
-          <button class="t-btn" type="button" style="width:100%;justify-content:center;margin-top:12px"><i class="ph ph-user-plus"></i> Iscriviti</button>`
-      }
-    };
-    T["Parrucchiere"].done = ({ slot }) => `Prenotato martedì 13 alle ${slot || "10:30"}`;
-    T["Bar e caffè"].done = () => "Ecco il menu del giorno";
-    T["Ristorante"].done = ({ people }) => `Tavolo per ${people || 2} prenotato per stasera`;
-    T["Officina"].done = () => "Richiesta inviata: ti richiamiamo entro oggi";
-    T["Negozio"].done = () => "Ecco le novità della settimana";
-    T["Studio professionale"].done = () => "Richiesta di incontro inviata";
-    T["Palestra"].done = () => "Iscrizione avviata: benvenuto!";
-    const chips = $("[data-pz-chips]");
-    const nameInput = $("[data-pz-name]");
-    let trade = "Parrucchiere";
-    const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "") || "latuaattivita";
-    const render = (animate) => {
-      const d = T[trade];
-      const raw = nameInput.value.trim() || d.ph;
-      const name = esc(raw);
-      pz.style.setProperty("--bgc", d.bg);
-      pz.style.setProperty("--acc", d.acc);
-      pz.style.setProperty("--rad", d.rad);
-      pz.style.fontFamily = d.font;
-      pz.innerHTML = `<div class="t-nav"><b><i class="ph ph-${d.icon}" style="color:var(--acc)"></i> ${name}</b><span>${d.nav.map((x) => `<i style="font-style:normal">${x}</i>`).join("")}</span></div>
-        <div class="t-hero">${d.hero(name)}</div><div class="t-body">${d.body()}</div>`;
-      $("[data-pz-url]").textContent = `${slug(raw)}.it`;
-      $("[data-pz-send]").href = window.tsMailto(`Un sito per ${raw}`, `Ciao TechSpectra,\n\nho provato l'anteprima sul tuo sito: mi piacerebbe un sito così per ${raw} (${trade.toLowerCase()}).\n\nPossiamo parlarne?`);
-      $$("[data-slots] button", pz).forEach((b) => b.addEventListener("click", () => {
-        $$("[data-slots] button", pz).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-        $("[data-slot]", pz).textContent = b.textContent;
-      }));
-      $$("[data-cnt]", pz).forEach((b) => b.addEventListener("click", () => {
-        const v = $("[data-cnt-v]", pz);
-        v.textContent = String(Math.min(12, Math.max(1, Number(v.textContent) + Number(b.dataset.cnt))));
-      }));
-      // Every button in the preview answers like the real site would.
-      const toast = document.createElement("div");
-      toast.className = "t-toast"; toast.setAttribute("role", "status");
-      pz.append(toast);
-      $$(".t-btn", pz).forEach((b) => b.addEventListener("click", () => {
-        const slot = $("[data-slot]", pz)?.textContent;
-        const people = $("[data-cnt-v]", pz)?.textContent;
-        const msg = d.done({ slot, people, name: raw });
-        toast.innerHTML = `<i class="ph ph-check-circle"></i>${esc(msg)}`;
-        toast.classList.remove("show"); void toast.offsetWidth; toast.classList.add("show");
-        clearTimeout(toast._t); toast._t = setTimeout(() => toast.classList.remove("show"), 2400);
-      }));
-      $$(".t-card", pz).forEach((c) => { c.style.cursor = "pointer"; c.addEventListener("click", () => { c.animate([{ transform: "scale(1)" }, { transform: "scale(.97)" }, { transform: "scale(1)" }], { duration: 250 }); }); });
-      if (animate && !reduce) { pz.classList.remove("swap"); void pz.offsetWidth; pz.classList.add("swap"); }
-    };
-    Object.keys(T).forEach((t) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "chip";
-      b.innerHTML = `<i class="ph ph-${T[t].icon}"></i>${t}`;
-      b.setAttribute("aria-pressed", String(t === trade));
-      b.addEventListener("click", () => {
-        trade = t;
-        $$(".chip", chips).forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-        nameInput.placeholder = T[t].ph;
-        render(true);
-      });
-      chips.append(b);
-    });
-    nameInput.placeholder = T[trade].ph;
-    nameInput.addEventListener("input", () => render(false));
-    render(false);
-  }
-
-  /* ---------- Before / after slider ---------- */
-  const ba = $("[data-ba]");
-  if (ba) {
-    const handle = $(".ba-handle", ba);
-    let touched = false;
-    const set = (pct) => {
-      const v = Math.max(0, Math.min(100, pct));
-      ba.style.setProperty("--cut", `${v}%`);
-      handle.setAttribute("aria-valuenow", String(Math.round(v)));
-      handle.setAttribute("aria-valuetext", v > 60 ? "Più prima" : v < 40 ? "Più dopo" : "Metà e metà");
-    };
-    const fromEvent = (e) => { const r = ba.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
-    let dragging = false;
-    // Mouse: drag anywhere. Touch: only a clear horizontal swipe moves the handle,
-    // so scrolling the page with a finger on the phone never moves it by accident.
-    let sx = 0, sy = 0, candidate = false;
-    ba.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse") { touched = true; dragging = true; ba.setPointerCapture(e.pointerId); fromEvent(e); return; }
-      candidate = true; sx = e.clientX; sy = e.clientY;
-    });
-    ba.addEventListener("pointermove", (e) => {
-      if (dragging) { fromEvent(e); return; }
-      if (!candidate) return;
-      const dx = Math.abs(e.clientX - sx), dy = Math.abs(e.clientY - sy);
-      if (dy > 8 && dy >= dx) { candidate = false; return; }
-      if (dx > 10 && dx > dy * 1.4) { candidate = false; touched = true; dragging = true; try { ba.setPointerCapture(e.pointerId); } catch {} fromEvent(e); }
-    });
-    ["pointerup", "pointercancel"].forEach((ev) => ba.addEventListener(ev, () => { dragging = false; candidate = false; }));
-    handle.addEventListener("keydown", (e) => {
-      const cur = Number(handle.getAttribute("aria-valuenow"));
-      if (e.key === "ArrowLeft") { e.preventDefault(); touched = true; set(cur - 5); }
-      if (e.key === "ArrowRight") { e.preventDefault(); touched = true; set(cur + 5); }
-    });
-    // First time it appears, it shows itself: sweep to "after", then "before", then back to the middle.
-    if (!reduce) {
-      const io = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const keys = [[0, 50], [700, 12], [1600, 88], [2400, 50]];
-        const t0 = performance.now();
-        const ease = (x) => 0.5 - Math.cos(Math.PI * x) / 2;
-        const step = (now) => {
-          if (touched) return;
-          const t = now - t0;
-          const i = keys.findIndex((k) => k[0] > t);
-          if (i === -1) { set(50); return; }
-          const [ta, va] = keys[i - 1], [tb, vb] = keys[i];
-          set(va + (vb - va) * ease((t - ta) / (tb - ta)));
-          requestAnimationFrame(step);
-        };
-        setTimeout(() => requestAnimationFrame(step), 300);
-      }, { threshold: 0.55 });
-      io.observe(ba);
-    }
-  }
-
   /* ---------- The challenge opens in its own window ---------- */
   const gameDlg = $("[data-game]");
   if (gameDlg) {
@@ -476,6 +286,80 @@
     });
     $$("a[href^='#']", gameDlg).forEach((a) => a.addEventListener("click", close));
   }
+
+  /* ---------- Benefit cards flip to show "how" ---------- */
+  /* ---------- Benefits: a grid on computers, a real 3D carousel you spin on phones ---------- */
+  const ben = $(".benefits");
+  if (ben) {
+    const cards = $$(".bcard", ben);
+    const n = cards.length, step = 360 / n;
+    const ringEl = document.createElement("div");
+    ringEl.className = "ben-ring";
+    cards.forEach((c) => ringEl.append(c));
+    ben.append(ringEl);
+    const hint = document.createElement("p");
+    hint.className = "ben-hint"; hint.innerHTML = '<i class="ph ph-hand-swipe-left"></i> Gira la giostra, tocca la carta davanti';
+    ben.append(hint);
+    const mq = window.matchMedia("(max-width: 640px)");
+    let ring = 0, target = 0, raf = 0, drag = null, touched = false;
+    const front = () => (((Math.round(-ring / step)) % n) + n) % n;
+    const render = () => {
+      ringEl.style.setProperty("--ring", `${ring.toFixed(2)}deg`);
+      const f = front();
+      cards.forEach((c, i) => c.classList.toggle("is-front", i === f));
+    };
+    const animate = () => {
+      raf = 0;
+      ring += (target - ring) * 0.14;
+      if (Math.abs(target - ring) < 0.05) ring = target;
+      render();
+      if (ring !== target) raf = requestAnimationFrame(animate);
+    };
+    const goTo = (t) => { target = t; if (!raf) raf = requestAnimationFrame(animate); };
+    const layout = () => {
+      const on = mq.matches && !reduce;
+      ben.classList.toggle("ring3d", on);
+      if (!on) { cards.forEach((c) => { c.style.transform = ""; }); return; }
+      const w = cards[0].offsetWidth || 250;
+      const r = Math.round(w / 2 / Math.tan(Math.PI / n)) + 14;
+      ringEl.style.setProperty("--r", `${r}px`);
+      cards.forEach((c, i) => { c.style.transform = `rotateY(${i * step}deg) translateZ(${r}px)`; });
+      render();
+    };
+    layout(); mq.addEventListener("change", layout); window.addEventListener("resize", layout);
+    // Swipe sideways to spin; vertical moves still scroll the page.
+    ben.addEventListener("pointerdown", (e) => { if (ben.classList.contains("ring3d")) { touched = true; drag = { x: e.clientX, y: e.clientY, start: ring, moved: false, h: null }; } });
+    window.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (drag.h === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) drag.h = Math.abs(dx) > Math.abs(dy);
+      if (!drag.h) return;
+      drag.moved = true; touched = true;
+      ring = drag.start + dx * 0.45; target = ring; render();
+    }, { passive: true });
+    const release = () => { if (!drag) return; if (drag.moved) { goTo(Math.round(ring / step) * step); ben.dataset.dragged = "1"; setTimeout(() => delete ben.dataset.dragged, 350); } drag = null; };
+    window.addEventListener("pointerup", release); window.addEventListener("pointercancel", release);
+    cards.forEach((c, i) => c.addEventListener("click", () => {
+      if (ben.dataset.dragged) { delete ben.dataset.dragged; return; }
+      const aimed = (((Math.round(-target / step)) % n) + n) % n; // the card the ring is turning to
+      if (ben.classList.contains("ring3d") && i !== aimed) {
+        touched = true;
+        let d = (-i * step) - target;
+        d = ((d % 360) + 540) % 360 - 180; // shortest way round
+        goTo(target + d);
+        return;
+      }
+      c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
+    }));
+    // Turns by itself until someone touches it, only while visible.
+    let seen = false;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(ben);
+    setInterval(() => {
+      if (seen && !touched && ben.classList.contains("ring3d") && !document.hidden && !cards.some((c) => c.getAttribute("aria-pressed") === "true")) goTo(target - step);
+    }, 3200);
+  }
+
+
 
   /* ---------- Quiz ---------- */
   const quiz = $("[data-quiz]");
@@ -533,4 +417,204 @@
     };
     render();
   }
+
+  /* ---------- The 5 errors: tap one and the example site fixes itself ---------- */
+  const fx = $("[data-fx]");
+  if (fx) {
+    const items = $$(".fx-item", fx);
+    const phoneFx = $("[data-fx-phone]", fx);
+    const note = $("[data-fx-note]", fx);
+    const nEl = $("[data-fx-n]", fx);
+    const fixed = new Set();
+    let timers = [];
+    // On phones the example phone sits beside the buttons: scale the 300 px phone to its column.
+    const fitPhone = () => {
+      const col = $(".fx-stage", fx).clientWidth;
+      phoneFx.style.zoom = innerWidth <= 640 ? String(Math.min(1, col / 300)) : "";
+    };
+    fitPhone(); window.addEventListener("resize", fitPhone);
+    const stopAuto = () => { timers.forEach(clearTimeout); timers = []; };
+    const set = (k, on, quiet) => {
+      const b = items.find((i) => i.dataset.fxK === k);
+      if (on) fixed.add(k); else fixed.delete(k);
+      fx.classList.toggle(`fix-${k}`, on);
+      b.setAttribute("aria-pressed", String(on));
+      nEl.textContent = String(fixed.size);
+      fx.classList.toggle("all-fixed", fixed.size === items.length);
+      const doneEl = $("[data-fx-done]", fx); if (doneEl) doneEl.hidden = fixed.size !== items.length;
+      // All fixed: a slow tour down the finished homepage, then back to the top.
+      const siteEl = $("[data-fxp-site]", fx);
+      if (fixed.size === items.length && siteEl && !reduce && !quiet) {
+        setTimeout(() => siteEl.scrollTo({ top: siteEl.scrollHeight, behavior: "smooth" }), 900);
+        setTimeout(() => siteEl.scrollTo({ top: 0, behavior: "smooth" }), 4200);
+      }
+      if (quiet) return;
+      note.innerHTML = on
+        ? `<i class="ph ph-check-circle"></i> ${$(".fx-fix", b).textContent}`
+        : `<i class="ph ph-warning"></i> ${$(".fx-why", b).textContent}`;
+      buzz(12);
+      if (!reduce) { phoneFx.classList.remove("pulse"); void phoneFx.offsetWidth; phoneFx.classList.add("pulse"); }
+    };
+    items.forEach((b) => b.addEventListener("click", () => { stopAuto(); set(b.dataset.fxK, !fixed.has(b.dataset.fxK)); }));
+    $("[data-fx-all]", fx)?.addEventListener("click", () => {
+      stopAuto();
+      items.filter((b) => !fixed.has(b.dataset.fxK)).forEach((b, i) => timers.push(setTimeout(() => set(b.dataset.fxK, true), reduce ? 0 : i * 700)));
+    });
+    $("[data-fx-reset]", fx).addEventListener("click", () => {
+      stopAuto();
+      items.forEach((b) => set(b.dataset.fxK, false, true));
+      note.innerHTML = '<i class="ph ph-hand-tap"></i> Tocca un errore per correggerlo';
+    });
+
+  }
+
+  /* ---------- "Guardalo come un cliente": the visitor's real site, live in a phone ----------
+     No third parties: the site loads straight from its own server in a phone frame,
+     we time the server from the visitor's device, then the visitor looks at it for
+     5 seconds and answers 4 honest questions. */
+  const anForm = $("[data-an-form]");
+  if (anForm) {
+    const out = $("[data-an-out]");
+    const urlIn = $("[data-an-url]");
+    const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const sec2 = (ms) => (ms < 1000 ? (ms / 1000).toFixed(2) : (ms / 1000).toFixed(1)).replace(".", ",");
+    const timeout = (ms) => (AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
+
+    const selfEl = $("[data-self-time]");
+    const showSelf = () => {
+      const nav = performance.getEntriesByType("navigation")[0];
+      const ms = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now();
+      if (selfEl) selfEl.textContent = `${sec2(ms)} s`;
+    };
+    if (document.readyState === "complete") setTimeout(showSelf, 0); else window.addEventListener("load", () => setTimeout(showSelf, 0));
+
+    const normalize = (raw) => {
+      let v = raw.trim().replace(/\s+/g, "");
+      if (!v) return null;
+      if (!/^https?:\/\//i.test(v)) v = `https://${v}`;
+      try { const u = new URL(v); return u.hostname.includes(".") ? u.href : null; } catch { return null; }
+    };
+    const serverTime = async (url) => {
+      const fresh = `${url}${url.includes("?") ? "&" : "?"}ts=${Date.now()}`;
+      const t0 = performance.now();
+      await fetch(fresh, { mode: "no-cors", cache: "no-store", signal: timeout(20000) });
+      return performance.now() - t0;
+    };
+    const livePhone = (url, box) => {
+      const f = document.createElement("iframe");
+      f.title = "Il sito, dal vivo";
+      f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms");
+      f.setAttribute("referrerpolicy", "no-referrer");
+      f.addEventListener("load", () => box.classList.add("loaded"));
+      f.src = url;
+      box.append(f);
+      const k = box.clientWidth / 390;
+      f.style.transform = `scale(${k})`;
+      f.style.height = `${Math.round(box.clientHeight / k)}px`;
+    };
+
+    const LABEL = { ok: "Buono", mid: "Da migliorare", bad: "Da sistemare" };
+    const QUESTIONS = [
+      { icon: "eye", q: "In 5 secondi hai capito cosa fa e dove si trova?", yes: "Si capisce subito cosa fa e dove", no: "In 5 secondi non si capisce cosa fa", fix: "la frase della prima schermata: cosa fai, dove, per chi" },
+      { icon: "cursor-click", q: "Hai visto un pulsante per chiamare, scrivere o prenotare?", yes: "Il pulsante per contattare si vede", no: "Manca un pulsante chiaro per contattare", fix: "un pulsante Chiama o WhatsApp sempre in vista" },
+      { icon: "text-aa", q: "Si legge bene sul telefono, senza ingrandire?", yes: "Si legge bene sul telefono", no: "Sul telefono si legge male", fix: "testi e impaginazione pensati per il telefono" },
+      { icon: "calendar", q: "Sembra aggiornato? Foto, date e novità recenti.", yes: "Sembra aggiornato", no: "Sembra fermo da tempo", fix: "foto vere e novità aggiornate" }
+    ];
+    const row = (k, icon, b, s) => `<li class="${k}"><i class="ph ph-${icon}"></i><div><b>${b}</b>${s ? `<span>${s}</span>` : ""}</div><em>${LABEL[k]}</em></li>`;
+
+    let busy = false, run = 0;
+    const analyze = async (raw) => {
+      if (busy) return;
+      const url = normalize(raw);
+      if (!url) { urlIn.focus(); urlIn.classList.add("bad"); window.tsToast?.("Scrivi un indirizzo, per esempio iltuosito.it"); return; }
+      urlIn.classList.remove("bad");
+      const host = new URL(url).hostname.replace(/^www\./, "");
+      const me = ++run;
+      busy = true; anForm.classList.add("busy");
+      out.innerHTML = `<div class="an-res">
+        <div class="an-live">
+          <div class="an-live-phone" data-live-phone><div class="an-live-screen" data-live><span class="an-live-wait"><i class="ph ph-spinner-gap"></i> Apro ${escH(host)}…</span></div><div class="an-count" data-count hidden><b>5</b></div></div>
+          <p class="an-live-cap">Non si vede? Alcuni siti bloccano l'anteprima: <a class="link" href="${escH(url)}" target="_blank" rel="noopener">aprilo qui ↗</a></p>
+        </div>
+        <div class="an-data" data-an-data>
+          <p class="an-host"><i class="ph ph-globe-simple"></i> ${escH(host)}</p>
+          <ul class="an-rows" data-rows><li class="wait"><i class="ph ph-hourglass-medium"></i><div><b>Misuro dal tuo dispositivo…</b><span>Quanto ci mette il server del sito a rispondere.</span></div></li></ul>
+          <div class="an-step" data-step></div>
+        </div>
+      </div>`;
+      out.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      livePhone(url, $("[data-live]", out));
+      const srv = await serverTime(url).catch(() => null);
+      if (me !== run) return;
+      if (srv === null) {
+        const mail = window.tsMailto(`Controllo del sito ${host}`, `Ciao TechSpectra,\n\nmi controlli il sito ${url}?\n\nGrazie`);
+        out.innerHTML = `<div class="an-empty an-err"><i class="ph ph-cloud-warning"></i><b>Non riesco ad aprire ${escH(host)}.</b><span>Controlla che l'indirizzo sia giusto e riprova. Se il problema resta, mandamelo: lo controllo io.</span><div class="hero-actions"><button class="btn btn-primary" type="button" data-an-retry><i class="ph ph-arrow-clockwise"></i> Riprova</button><a class="btn btn-ghost" href="${mail}"><i class="ph ph-paper-plane-tilt"></i> Controllalo tu per me</a></div></div>`;
+        $("[data-an-retry]", out).addEventListener("click", () => analyze(url));
+        busy = false; anForm.classList.remove("busy");
+        return;
+      }
+      const https = url.startsWith("https:");
+      const auto = [
+        { k: srv <= 800 ? "ok" : srv <= 1800 ? "mid" : "bad", icon: "hard-drives", b: `Il server risponde in ${sec2(srv)} s`, s: "Misurato adesso dal tuo dispositivo.", fix: "un hosting più veloce" },
+        { k: https ? "ok" : "bad", icon: https ? "lock-simple" : "lock-simple-open", b: https ? "Connessione sicura" : "Connessione non sicura", s: https ? "C'è il lucchetto nel browser." : "Il browser avvisa i clienti che non è sicuro.", fix: "il certificato di sicurezza" }
+      ];
+      $("[data-rows]", out).innerHTML = auto.map((r) => row(r.k, r.icon, r.b, r.s)).join("");
+      busy = false; anForm.classList.remove("busy");
+
+      // Step 2: the 5-second look, then 4 questions.
+      const step = $("[data-step]", out);
+      const answers = [];
+      step.innerHTML = `<div class="an-look"><b>Ora guardalo come un cliente.</b><span>Hai 5 secondi per guardare il telefono, poi 4 domande veloci.</span><button class="btn btn-primary" type="button" data-look><i class="ph ph-timer"></i> Via, 5 secondi</button></div>`;
+      $("[data-look]", step).addEventListener("click", () => {
+        const count = $("[data-count]", out), phone = $("[data-live-phone]", out);
+        step.innerHTML = `<div class="an-look"><b>Guarda il telefono…</b><span>Cosa fa? Dove si trova? Come lo contatti?</span></div>`;
+        phone.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+        count.hidden = false; phone.classList.add("looking");
+        let n = 5;
+        const tick = () => {
+          if (me !== run) return;
+          $("b", count).textContent = String(n);
+          if (n-- > 0) { setTimeout(tick, 1000); return; }
+          count.hidden = true; phone.classList.remove("looking"); buzz(20);
+          ask();
+        };
+        tick();
+      });
+      const ask = () => {
+        const k = answers.length;
+        if (k === QUESTIONS.length) return finish();
+        const q = QUESTIONS[k];
+        step.innerHTML = `<div class="an-q"><small>Domanda ${k + 1} di ${QUESTIONS.length}</small><p><i class="ph ph-${q.icon}"></i> ${q.q}</p><div class="an-q-a"><button class="btn btn-ghost" type="button" data-a="si"><i class="ph ph-thumbs-up"></i> Sì</button><button class="btn btn-ghost" type="button" data-a="no"><i class="ph ph-thumbs-down"></i> No</button></div></div>`;
+        if (k === 0) step.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+        $$("[data-a]", step).forEach((b) => b.addEventListener("click", () => { answers.push(b.dataset.a === "si"); ask(); }));
+      };
+      const finish = () => {
+        const rows = [...auto, ...QUESTIONS.map((q, i) => ({ k: answers[i] ? "ok" : "bad", icon: q.icon, b: answers[i] ? q.yes : q.no, s: "", fix: q.fix }))];
+        const good = rows.filter((r) => r.k === "ok").length;
+        const order = { bad: 0, mid: 1, ok: 2 };
+        const worst = rows.slice().sort((x, y) => order[x.k] - order[y.k])[0];
+        const verdict = good === rows.length ? "Il tuo sito supera il test. Se vuoi, ti dico come farlo rendere ancora di più."
+          : `<b>Da sistemare per primo:</b> ${worst.fix}.`;
+        const summary = rows.map((r) => `- ${r.b} (${LABEL[r.k]})`).join("\n");
+        try { sessionStorage.setItem("ts-analysis", JSON.stringify({ host, url, good, total: rows.length, summary })); } catch {}
+        const mail = window.tsMailto(`Il mio sito: ${good} su ${rows.length}`, `Ciao TechSpectra,\n\nho fatto il test sul mio sito ${url}: ${good} su ${rows.length}.\n\n${summary}\n\nMi dici cosa cambieresti?`);
+        const pct = Math.max(4, Math.round((good / rows.length) * 100));
+        const lvl = good === rows.length ? "ok" : good >= rows.length - 2 ? "mid" : "bad";
+        $("[data-rows]", out).innerHTML = rows.map((r) => row(r.k, r.icon, r.b, r.s)).join("");
+        $("[data-rows]", out).insertAdjacentHTML("beforebegin", `<div class="an-big ${lvl}"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 64a50 50 0 0 1 100 0" fill="none" stroke="rgba(124,200,255,.14)" stroke-width="10" stroke-linecap="round"/><path class="an-arc" d="M10 64a50 50 0 0 1 100 0" fill="none" stroke-width="10" stroke-linecap="round" pathLength="100" style="stroke-dasharray:${pct} 100"/></svg><div><b>${good}<small>/${rows.length}</small></b><span>controlli superati</span></div></div>`);
+        step.innerHTML = `<p class="an-first">${verdict}</p><div class="hero-actions"><a class="btn btn-primary" href="${mail}"><i class="ph ph-paper-plane-tilt"></i> Mandami il risultato</a><button class="btn btn-ghost" type="button" data-an-again><i class="ph ph-arrow-counter-clockwise"></i> Un altro sito</button></div>`;
+        $("[data-an-again]", step).addEventListener("click", () => { urlIn.value = ""; urlIn.focus({ preventScroll: true }); urlIn.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); });
+        $(".an-big", out).scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+      };
+    };
+    anForm.addEventListener("submit", (e) => { e.preventDefault(); analyze(urlIn.value); });
+    $("[data-an-try]")?.addEventListener("click", (e) => { urlIn.value = e.currentTarget.dataset.anTry; analyze(urlIn.value); });
+  }
+  /* ---------- "Nessun vincolo": the maintenance switch really switches ---------- */
+  const wmT = $("[data-wm-toggle]");
+  if (wmT) wmT.addEventListener("click", () => {
+    const on = wmT.getAttribute("aria-pressed") !== "true";
+    wmT.setAttribute("aria-pressed", String(on));
+    $("[data-wm-label]", wmT).textContent = on ? "Manutenzione: sì, ci penso io" : "Manutenzione: no, grazie";
+  });
 })();

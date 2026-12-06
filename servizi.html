@@ -9,10 +9,9 @@
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/logo/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/regular.css">
+  <link rel="stylesheet" href="assets/vendor/phosphor/bold.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -37,15 +36,16 @@
   <main id="main">
     <section class="page-hero">
       <div class="wrap">
-        <h1>Tocca. Il tuo sito si monta qui.</h1>
-        <p>Scegli i <strong>pezzi che ti servono</strong> e guardali <strong>comparire nel telefono</strong>.</p>
-        <span class="hint" style="margin-top:16px"><i class="ph ph-hand-tap"></i> Tocca le tessere qui sotto</span>
+        <span class="emblem" data-solid aria-hidden="true"><i class="ph-bold ph-puzzle-piece"></i></span>
+        <h1>Componi il tuo sito. Un tocco, un pezzo.</h1>
+        <p>Scegli cosa ti serve e guardalo <strong>apparire nel telefono</strong>. È vero: puoi toccarlo.</p>
+        <div class="svc-presets"><span><i class="ph ph-lightning"></i> Parti da un esempio:</span><button class="chip" type="button" data-preset="book,gal,rev,map"><i class="ph ph-scissors"></i>Parrucchiere</button><button class="chip" type="button" data-preset="menu,book,gal,map"><i class="ph ph-fork-knife"></i>Ristorante</button><button class="chip" type="button" data-preset="news,map,qr,seo"><i class="ph ph-storefront"></i>Negozio</button></div>
       </div>
     </section>
 
     <section class="section-tight" style="padding-top:0" data-nocta>
       <div class="wrap svc">
-        <div class="tiles" role="group" aria-label="Pezzi del sito" data-tiles data-scrub="enter" data-rise>
+        <div class="tiles" role="group" aria-label="Pezzi del sito" data-tiles>
           <button class="tile" type="button" aria-pressed="false" data-k="book"><i class="ph ph-calendar-check"></i><b>Prenotazioni</b><small>Giorno e ora, anche a negozio chiuso.</small></button>
           <button class="tile" type="button" aria-pressed="false" data-k="menu"><i class="ph ph-list-bullets"></i><b>Menu o listino</b><small>Lo aggiorni dal telefono.</small></button>
           <button class="tile" type="button" aria-pressed="false" data-k="gal"><i class="ph ph-images"></i><b>Galleria</b><small>Le foto vere del tuo lavoro.</small></button>
@@ -58,7 +58,7 @@
         </div>
 
         <aside class="svc-side" aria-live="polite">
-          <div class="ph2" aria-label="Anteprima del tuo sito sul telefono" data-scrub="enter" data-rise>
+          <div class="ph2" aria-label="Anteprima del tuo sito sul telefono">
             <div class="ph2-status" aria-hidden="true"><span>9:41</span><span class="ph2-island"></span><span class="ph2-sig"><i class="ph ph-cell-signal-full"></i><i class="ph ph-wifi-high"></i><i class="ph ph-battery-full"></i></span></div>
             <div class="ph2-app"><span class="ph2-logo"><i class="ph ph-storefront"></i> La tua attività</span><i class="ph ph-list" aria-hidden="true"></i></div>
             <div class="ph2-scroll" data-ph2>
@@ -82,13 +82,13 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>E le cose che non si vedono.</h2>
+          <span class="emblem" data-solid aria-hidden="true"><i class="ph-bold ph-eye-slash"></i></span><h2>E quello che non si vede.</h2>
         </div>
         <div class="unseen" data-scrub="enter" data-rise>
-          <div class="reveal"><i class="ph ph-device-mobile"></i><b>Telefono prima di tutto</b><p>Lì arriva <strong>quasi ogni visita</strong>.</p></div>
-          <div class="reveal"><i class="ph ph-lightning"></i><b>Veloce</b><p>Si apre <strong>in un attimo</strong>, anche col 4G.</p></div>
-          <div class="reveal"><i class="ph ph-globe-hemisphere-west"></i><b>Online, ci penso io</b><p>Dominio e pubblicazione <strong>inclusi</strong>.</p></div>
-          <div class="reveal"><i class="ph ph-key"></i><b>È tuo</b><p>Ti spiego tutto. <strong>Resto, se vuoi.</strong></p></div>
+          <div class="reveal"><i class="ph ph-device-mobile"></i><b>Pensato per il pollice</b><p>Lì arriva <strong>quasi ogni visita</strong>.</p></div>
+          <div class="reveal"><i class="ph ph-lightning"></i><b>Veloce davvero</b><p>Lo <strong>misuro</strong> prima di consegnarlo.</p></div>
+          <div class="reveal"><i class="ph ph-magnifying-glass"></i><b>Pronto per Google</b><p>Titoli, orari e indirizzo <strong>al posto giusto</strong>.</p></div>
+          <div class="reveal"><i class="ph ph-key"></i><b>È tuo</b><p>Ti spiego tutto. <strong>Resto solo se vuoi.</strong></p></div>
         </div>
       </div>
     </section>
@@ -110,18 +110,29 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-top">
+      <div class="ft-cta">
         <div>
-          <a class="brand" href="index.html" aria-label="TechSpectra, home"><svg viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>TechSpectra</a>
-          <p>Siti web su misura per aziende e attività locali. Ogni progetto si definisce insieme, in privato.</p>
+          <b>Hai un'idea? Parliamone.</b>
+          <span>Due righe bastano. Ti rispondo io, senza impegno.</span>
         </div>
-        <div class="footer-links">
-          <div><b>Pagine</b><a href="servizi.html">Servizi</a><a href="metodo.html">Metodo</a><a href="index.html#lavori">Lavori</a><a href="contatti.html">Contatti</a></div>
-          <div><b>Contatti</b><a href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a><a href="contatti.html">Scrivimi</a></div>
-        </div>
+        <a class="btn btn-primary" href="contatti.html"><i class="ph ph-paper-plane-tilt"></i> Scrivimi</a>
       </div>
-      <div class="footer-bottom"><span>© <span data-year>2026</span> TechSpectra</span><span>Siti web su misura per attività locali.</span></div>
+      <div class="ft-grid">
+        <div class="ft-brand">
+          <a class="brand" href="index.html" aria-label="TechSpectra, home"><svg viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="#7CC8FF" stroke-width="8" stroke-linejoin="round"/><path d="M37 37L47 45L37 53" fill="none" stroke="#EAF4FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="52" y="49" width="15" height="7" rx="3.5" fill="#EAF4FB"/></svg>TechSpectra</a>
+          <p>Siti su misura per attività locali. Veloci, belli sul telefono, fatti per farti contattare.</p>
+        </div>
+        <div class="ft-col"><b>Pagine</b><a href="index.html">Home</a><a href="servizi.html">Servizi</a><a href="metodo.html">Metodo</a><a href="index.html#lavori">Lavori</a></div>
+        <div class="ft-col"><b>Contatti</b><a href="mailto:techspectrapc@gmail.com">techspectrapc@gmail.com</a><a href="contatti.html">Scrivimi</a><a href="index.html#anteprima">Disegna il tuo sito</a></div>
+        <div class="ft-col"><b>Legale</b><a href="privacy.html">Privacy e cookie</a><button class="ft-link" type="button" data-info-open>Avviso privacy</button></div>
+      </div>
+      <div class="ft-bottom">
+        <span>© <span data-year>2026</span> TechSpectra</span>
+        <span class="ft-badge"><i class="ph ph-cookie"></i> Nessun cookie di profilazione</span>
+        <button class="ft-top" type="button" data-to-top aria-label="Torna su"><i class="ph ph-arrow-up"></i></button>
+      </div>
     </div>
+    <svg class="ft-ghost" viewBox="20 14 60 76" aria-hidden="true"><path d="M24 86V44A26 26 0 0 1 76 44V86L67 79L58 86L50 79L42 86L33 79Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
   </footer>
   <script src="js/script.js"></script>
   <script>
@@ -177,7 +188,7 @@
     });
     const update = () => {
       const on = tiles.filter((t) => t.getAttribute("aria-pressed") === "true");
-      count.textContent = on.length ? `${on.length + 1} pezzi nel tuo sito` : "Tocca un pezzo per iniziare";
+      count.textContent = on.length ? `Home + ${on.length} ${on.length === 1 ? "sezione scelta" : "sezioni scelte"}` : "Tocca un pezzo per iniziare";
       empty.hidden = on.length > 0;
       const list = ["Home con chi sei e cosa fai", ...on.map((t) => B[t.dataset.k][0])].map((x) => `- ${x}`).join("\n");
       send.href = window.tsMailto("Il mio sito, composto sul tuo sito", `Ciao TechSpectra,\n\nho composto il mio sito:\n\n${list}\n\nLa mia attività: \n\nPossiamo parlarne?`);
@@ -227,6 +238,16 @@
       tiles.forEach((t) => { if (t.getAttribute("aria-pressed") === "true") { t.setAttribute("aria-pressed", "false"); remove(t.dataset.k); } });
       update();
     });
+    // Ready-made examples: the right pieces fly in one after another.
+    document.querySelectorAll("[data-preset]").forEach((p) => p.addEventListener("click", () => {
+      document.querySelector("[data-plan-reset]").click();
+      document.querySelectorAll("[data-preset]").forEach((x) => x.setAttribute("aria-pressed", String(x === p)));
+      if (window.innerWidth < 960) phone.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+      p.dataset.preset.split(",").forEach((k, i) => setTimeout(() => tiles.find((t) => t.dataset.k === k)?.click(), 450 + i * 520));
+    }));
+    // A gentle pulse on the first tile until something is picked.
+    tiles[0].classList.add("nudge");
+    tiles.forEach((t) => t.addEventListener("click", () => tiles[0].classList.remove("nudge"), { once: true }));
     update();
   })();
   </script>

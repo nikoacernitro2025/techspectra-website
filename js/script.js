@@ -40,10 +40,10 @@ if (navToggle && siteNav) {
 
 // Mobile: a small sticky bar with the two main actions, shown after the first screen.
 if (!document.querySelector("[data-convo]")) {
-  const onHome = !!document.querySelector("#test");
+  const onHome = !!document.querySelector("#analisi");
   const bar = document.createElement("div");
   bar.className = "mobile-cta";
-  bar.innerHTML = `<a class="btn btn-ghost" href="${onHome ? "#test" : "index.html#test"}"><i class="ph ph-timer"></i> Fai il test</a><a class="btn btn-primary" href="contatti.html">Parliamone</a>`;
+  bar.innerHTML = `<a class="btn btn-ghost" href="${onHome ? "#analisi" : "index.html#analisi"}"><i class="ph ph-timer"></i> Testa il tuo sito</a><a class="btn btn-primary" href="contatti.html">Parliamone</a>`;
   document.body.append(bar);
   const firstScreen = document.querySelector(".h-hero, .page-hero");
   const finalCta = document.querySelector(".cta");
@@ -95,6 +95,27 @@ if (finePointer && !reduceMotion) {
       document.documentElement.style.setProperty("--mx", mx.toFixed(3));
       document.documentElement.style.setProperty("--my", my.toFixed(3));
     });
+  }, { passive: true });
+}
+// Phones: tilt the device and the 3D pieces follow. We never ask for permission:
+// where the browser requires it (iPhone), no events arrive and this simply stays off.
+if (!finePointer && !reduceMotion && "DeviceOrientationEvent" in window) {
+  let base = null, gx = 0, gy = 0, tx = 0, ty = 0, raf = 0;
+  const root = document.documentElement;
+  const step = () => {
+    raf = 0;
+    gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+    root.style.setProperty("--tiltx", gx.toFixed(3));
+    root.style.setProperty("--tilty", gy.toFixed(3));
+    if (Math.abs(tx - gx) > 0.002 || Math.abs(ty - gy) > 0.002) raf = requestAnimationFrame(step);
+  };
+  window.addEventListener("deviceorientation", (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    if (!base) base = { b: e.beta, g: e.gamma };
+    base.b += (e.beta - base.b) * 0.01; base.g += (e.gamma - base.g) * 0.01; // slowly re-centres on how you hold it
+    tx = Math.max(-1, Math.min(1, (e.gamma - base.g) / 18));
+    ty = Math.max(-1, Math.min(1, (e.beta - base.b) / 18));
+    if (!raf) raf = requestAnimationFrame(step);
   }, { passive: true });
 }
 // Touch: a 3D block straightens while you're using it.
@@ -221,7 +242,7 @@ if (splitTitles.length && "IntersectionObserver" in window && !reduceMotion) {
   const sections = [...document.querySelectorAll("main > section")].slice(1);
   let n = 0;
   sections.forEach((sec, i) => {
-    if (sec.hasAttribute("data-nobridge")) return;
+    return; // floating chips between sections removed: they got cut at the edges
     const b = document.createElement("div");
     b.className = "bridge"; b.setAttribute("aria-hidden", "true");
     b.dataset.scrub = "view";
@@ -355,4 +376,61 @@ if (form) {
     window.location.href = window.tsMailto(subject, body);
     toast("Si apre il tuo programma di posta…");
   });
+}
+
+// 3D solids, on every page.
+{
+  /* ---------- 3D solids: icons built from stacked layers, they turn as you scroll or tilt ---------- */
+  const solids = [...document.querySelectorAll("[data-solid]")];
+  if (solids.length && !reduceMotion) {
+    const N = 11;
+    solids.forEach((s) => {
+      const src = s.innerHTML;
+      s.innerHTML = Array.from({ length: N }, (_, i) => `<span class="sl${i === N - 1 ? " front" : ""}" style="transform:translateZ(${((i - (N - 1) / 2) * 1.7).toFixed(1)}px)">${src}</span>`).join("");
+    });
+    const live = new Set();
+    const sio = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target))));
+    solids.forEach((s) => sio.observe(s));
+    let sraf = 0;
+    const spin = () => {
+      sraf = 0;
+      const vh = window.innerHeight, tx = Number(document.documentElement.style.getPropertyValue("--tiltx")) || 0;
+      live.forEach((s) => {
+        const r = s.getBoundingClientRect();
+        const p = (r.top + r.height / 2) / vh - 0.5;
+        s.style.setProperty("--sy", `${(p * -150 + tx * 40).toFixed(1)}deg`);
+        s.style.setProperty("--sx", `${(10 + p * 26).toFixed(1)}deg`);
+      });
+    };
+    const ask = () => { if (!sraf) sraf = requestAnimationFrame(spin); };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("deviceorientation", ask, { passive: true });
+    ask();
+  }
+}
+
+// Privacy notice. The site uses only technical browser storage, so no consent is needed
+// (Garante Privacy, cookie guidelines 10 June 2021): we simply inform, at most once every 6 months.
+{
+  const KEY = "ts-info", SIX_MONTHS = 182 * 864e5;
+  let seen = 0;
+  try { seen = Number(localStorage.getItem(KEY)) || 0; } catch {}
+  const show = () => {
+    if (document.querySelector(".info-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "info-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Avviso privacy e cookie");
+    bar.innerHTML = '<i class="ph ph-cookie" aria-hidden="true"></i><p><b>Niente cookie di profilazione.</b> Uso solo memoria tecnica del browser e i servizi che servono a mostrarti le pagine. <a href="privacy.html">Privacy e cookie</a></p><button class="btn btn-primary" type="button" data-info-ok>Ho capito</button><button class="info-x" type="button" aria-label="Chiudi l\'avviso" data-info-ok><i class="ph ph-x"></i></button>';
+    document.body.append(bar);
+    requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("in")));
+    bar.querySelectorAll("[data-info-ok]").forEach((b) => b.addEventListener("click", () => {
+      try { localStorage.setItem(KEY, String(Date.now())); } catch {}
+      bar.classList.remove("in");
+      setTimeout(() => bar.remove(), 400);
+    }));
+  };
+  if (Date.now() - seen > SIX_MONTHS) setTimeout(show, 1200);
+  document.querySelectorAll("[data-info-open]").forEach((b) => b.addEventListener("click", show));
+  document.querySelectorAll("[data-to-top]").forEach((b) => b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })));
 }

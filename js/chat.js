@@ -65,10 +65,40 @@
       remark: "Fiori e piante: è tutto colore. Metterei una galleria che cambia con le stagioni.",
       names: ["Fiori di Marta", "Petali", "Verde Vivo", "La Serra", "Bocciolo"],
       wishes: ["una galleria dei bouquet", "ordini per le consegne", "le novità di stagione"] },
-    { key: "negozio", re: /negoz|abbigl|boutique|scarpe|ottica|librer|profum|gioiell|ferrament|shop|emporio|cartoler|giocattol|merceria/, label: "negozio", art: "un negozio", query: "negozio", icon: "storefront", c: "#047857", c2: "#10B981", bg: "#EEFBF4",
+    { key: "ferramenta", re: /ferrament|utensil|bricolage|colorific|vernici/, label: "ferramenta", art: "una ferramenta", query: "ferramenta", icon: "wrench", c: "#B45309", c2: "#F59E0B", bg: "#FFF7ED",
+      services: [["wrench", "Utensili e minuteria"], ["key", "Duplicato chiavi"], ["paint-roller", "Colori e vernici"]],
+      remark: "Una ferramenta: chi ti cerca ha un problema da risolvere subito. \"Ce l'avete?\", orari e un WhatsApp per mandarti la foto del pezzo.",
+      names: ["Ferramenta Centrale", "Bulloni & Co.", "Tutto Casa", "Ferramenta del Borgo", "Il Cacciavite"],
+      wishes: ["un WhatsApp per mandare la foto del pezzo che serve", "i reparti spiegati semplici", "orari e parcheggio sempre in vista"] },
+    { key: "moda", re: /abbigl|boutique|scarpe|calzatur|moda|vestit|intimo|sartori/, label: "boutique", art: "una boutique", query: "abbigliamento", icon: "t-shirt", c: "#9F1239", c2: "#FB7185", bg: "#FFF1F2",
+      services: [["t-shirt", "Nuovi arrivi"], ["tag", "Saldi e offerte"], ["storefront", "Il negozio"]],
+      remark: "Una boutique: si compra con gli occhi. I nuovi arrivi devono essere la prima cosa che si vede.",
+      names: ["Atelier Nove", "Filo Rosso", "Boutique Lario", "Cotone", "Vetrina 21"],
+      wishes: ["i nuovi arrivi della settimana con le foto", "un WhatsApp per chiedere taglie e colori", "i saldi in evidenza"] },
+    { key: "ottica", re: /ottic|occhial|lenti|optometr/, label: "ottica", art: "un'ottica", query: "ottica", icon: "eyeglasses", c: "#1E40AF", c2: "#60A5FA", bg: "#EFF6FF",
+      services: [["eyeglasses", "Occhiali e montature"], ["eye", "Controllo della vista"], ["sun", "Occhiali da sole"]],
+      remark: "Un'ottica: la gente vuole provare e farsi controllare la vista. Montature in vista e appuntamento facile.",
+      names: ["Ottica Lario", "Sguardo", "Ottica Centrale", "Lente Chiara", "Vista Più"],
+      wishes: ["l'appuntamento per il controllo della vista", "le montature nuove con le foto", "i marchi che tratto"] },
+    { key: "gioielli", re: /gioiell|orafo|orologi|bijou/, label: "gioielleria", art: "una gioielleria", query: "gioielleria", icon: "diamond", c: "#78350F", c2: "#D4A017", bg: "#FFFBEB",
+      services: [["diamond", "Collezioni"], ["heart", "Fedi e anelli"], ["wrench", "Riparazioni"]],
+      remark: "Una gioielleria: fiducia ed eleganza. Foto curate delle collezioni e un contatto riservato.",
+      names: ["Gioielleria Aurea", "Carato", "Il Gioiello", "Oro di Lario", "Maison Riva"],
+      wishes: ["le collezioni con foto eleganti", "le fedi su appuntamento", "le riparazioni spiegate"] },
+    { key: "alimentari", re: /macell|salumer|alimentar|gastronom|frutta|verdur|pescher|caseific|formagg|enotec|drogheri|bottega/, label: "bottega", art: "una bottega", query: "alimentari", icon: "basket", c: "#15803D", c2: "#84CC16", bg: "#F3FBEA",
+      services: [["basket", "Prodotti freschi"], ["phone", "Ordina e ritira"], ["clock", "Orari"]],
+      remark: "Una bottega di alimentari: freschezza e fiducia. Le offerte della settimana e l'ordine da ritirare.",
+      names: ["La Bottega del Borgo", "Sapori di Casa", "Bottega Lario", "Il Banco", "Buono & Fresco"],
+      wishes: ["le offerte della settimana", "ordina su WhatsApp e ritira", "i prodotti del territorio"] },
+    { key: "libri", re: /librer|cartoler|edicol|giocattol/, label: "libreria", art: "una libreria", query: "libreria", icon: "books", c: "#6D28D9", c2: "#A78BFA", bg: "#F5F3FF",
+      services: [["books", "Novità"], ["calendar", "Eventi"], ["package", "Ordini"]],
+      remark: "Una libreria o cartoleria: novità, consigli e ordini dei pezzi che mancano. Il sito diventa la vetrina.",
+      names: ["Pagina 21", "Il Segnalibro", "Carta & Matita", "Libreria del Borgo", "Inchiostro"],
+      wishes: ["le novità con i consigli", "ordina un libro che non c'è", "gli eventi in negozio"] },
+    { key: "negozio", re: /negoz|profum|shop|emporio|merceria|articoli|vendita/, label: "negozio", art: "un negozio", query: "negozio", icon: "storefront", c: "#047857", c2: "#10B981", bg: "#EEFBF4",
       services: [["tag", "Novità"], ["storefront", "Il negozio"], ["clock", "Orari"]],
       remark: "Un negozio: il sito deve farti venire voglia di passare. Novità in vetrina e orari chiari.",
-      names: ["Vetrina", "Emporio Lario", "La Bottega", "Spazio 9", "Filo & Bottone"],
+      names: ["Vetrina", "Emporio Lario", "La Bottega", "Spazio 9", "Punto Casa"],
       wishes: ["le novità della settimana", "un QR in vetrina che porta al sito", "orari e indicazioni sempre in vista"] },
     { key: "artigiano", re: /idraul|elettric|edil|imbianc|falegn|serramen|impres|pulizi|caldai|termoidraul|muratore/, label: "impresa", art: "un'impresa", query: "impresa", icon: "hammer", c: "#0E7490", c2: "#22D3EE", bg: "#ECFAFD",
       services: [["hammer", "Lavori"], ["images", "Prima e dopo"], ["map-trifold", "Zona servita"]],
@@ -214,7 +244,9 @@
   const listIt = (a) => (a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} ${/^[eè]/i.test(a[a.length - 1]) ? "ed" : "e"} ${a[a.length - 1]}`);
 
   /* ---------- Chat mechanics ---------- */
-  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  // Always keep the newest message in view, also when the input area grows or shrinks.
+  const scroll = () => { log.scrollTop = log.scrollHeight; requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); };
+  if ("ResizeObserver" in window) new ResizeObserver(() => { log.scrollTop = log.scrollHeight; }).observe(log);
   const add = (cls, text) => {
     const m = document.createElement("div");
     m.className = `msg ${cls}`;
@@ -291,6 +323,7 @@
       done(v);
     });
     if (multiline) field.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+    scroll();
     if (finePointer) field.focus({ preventScroll: true });
   });
   const typeInto = (field, text) => {
@@ -333,7 +366,10 @@
 
     // Business name, with invented proposals.
     const t = theme();
-    const ideas = [...t.names].sort(() => Math.random() - 0.5).slice(0, 2);
+    // First idea built from their own trade and town ("Ferramenta Costa Masnaga"), then one from the list.
+    const NAMEABLE = ["ferramenta", "ottica", "gioielli", "moda", "alimentari", "libri", "forno", "bar", "officina", "palestra", "parrucchiere", "fiori"];
+    const own = state.biz.city && NAMEABLE.includes(t.key) ? `${titleCase(t.label)} ${state.biz.city}` : "";
+    const ideas = [own, ...[...t.names].sort(() => Math.random() - 0.5)].filter(Boolean).slice(0, 2);
     await bot("Come si chiama la tua attività? Se non ha ancora un nome, te ne propongo io.");
     const nameAns = await ask({
       placeholder: "Il nome dell'attività",
